@@ -1,9 +1,21 @@
-# Mushfiqur Rahman Rafin
+# Mushfiqur Rahman Rafin — Academic AI Portfolio
 
-Personal research portfolio: https://rafin3007.github.io/
+Live: https://rafin3007.github.io/
 
-Four main pages: Home, Research, Projects, and About & Contact. The complete homepage bio is static and always readable. The About page contains the supplied extended biography, followed by experience, education, skills, service, and contact details.
+Plain HTML, CSS, and JavaScript, hosted on GitHub Pages. No frontend framework or runtime dependencies.
 
-The homepage image carousel includes healthcare, sustainability, distributed AI, and academic profile panels with arrows, direct selection, keyboard/swipe navigation, pause/play, and reduced-motion support. Research visuals are illustrative SVG artwork; the portrait is the supplied original image. Floating contact controls and a back-to-top button appear across all four pages.
+## Edit and build
 
-Edit the root HTML, CSS, and JavaScript files and push to main to publish through GitHub Pages. No build step or runtime dependencies are required. The printable résumé is resume.html. Local fonts and licenses are in fonts/.
+- Profile, confirmed dates, and publication records: content/profile.json
+- Project descriptions, technologies, results, and verified links: content/projects.json
+- Shared head, navigation, footer, cards, and diagrams: scripts/templates.mjs
+- Page generation: scripts/build.mjs
+- Styling and themes: styles.css
+- Themes, mobile navigation, contact controls, and manual research browsing: site.js
+- Project filtering and search: projects.js
+
+Run npm run build after content/template changes, then commit generated pages and assets and push main. GitHub Pages publishes the checked-in static output. Run npm run check for dependency-free source and route checks.
+
+The four core sections are Home, Research, Projects, and About. Résumé has its own print-friendly page; Contact links to the About page contact section. Ten project details are in work/.
+
+See docs/AUDIT.md for the audit and evidence limits, and docs/QA.md for tests and remaining manual checks. No patient data, private datasets, fabricated publications, invented results, or phone number are included.

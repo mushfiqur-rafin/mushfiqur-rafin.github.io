@@ -1,0 +1,60 @@
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const {JSDOM,VirtualConsole}=require('jsdom');
+const root=path.resolve(__dirname,'..');
+const read=file=>fs.readFileSync(path.join(root,file),'utf8');
+const projectData=JSON.parse(read('content/projects.json'));
+
+function setup(file='index.html',options={}){
+ const failures=[];const vc=new VirtualConsole();vc.on('jsdomError',e=>failures.push(e.message));
+ const dom=new JSDOM(read(file),{url:options.url||'https://portfolio.example/'+file,runScripts:'outside-only',pretendToBeVisual:true,virtualConsole:vc});
+ const w=dom.window,d=w.document,listeners=[];let scheduled=0;
+ const nativeTimeout=w.setTimeout.bind(w);w.setTimeout=(...args)=>{scheduled++;return nativeTimeout(...args)};
+ w.matchMedia=query=>({matches:query.includes('prefers-reduced-motion')?!!options.reduced:false,addEventListener:(type,fn)=>listeners.push({query,fn})});
+ w.ResizeObserver=class{constructor(fn){this.fn=fn}observe(){this.fn()}};
+ if(options.stored)w.localStorage.setItem('academic-theme',options.stored);
+ if(options.storageBlocked)Object.defineProperty(w,'localStorage',{get(){throw new Error('Storage unavailable')}});
+ const bootstrap=[...d.querySelectorAll('head script:not([src]):not([type])')][0];if(bootstrap)w.eval(bootstrap.textContent);
+ w.eval(read('site.js'));
+ if(file==='projects.html')w.eval(read('projects.js'));
+ return{dom,w,d,listeners,failures,get scheduled(){return scheduled}};
+}
+
+test('Theme toggle persists, updates the action label and browser color, and restores on load',()=>{
+ const s=setup();const toggle=s.d.querySelector('[data-theme-toggle]');assert.equal(s.d.documentElement.dataset.theme,'dark');toggle.click();assert.equal(s.d.documentElement.dataset.theme,'light');assert.equal(s.w.localStorage.getItem('academic-theme'),'light');assert.equal(toggle.getAttribute('aria-label'),'Switch to dark theme');assert.equal(s.d.querySelector('meta[name="theme-color"]').content,'#f5f8fc');toggle.click();assert.equal(s.d.documentElement.dataset.theme,'dark');assert.equal(s.w.localStorage.getItem('academic-theme'),'dark');assert.deepEqual(s.failures,[]);s.dom.window.close();const restored=setup('about.html',{stored:'light'});assert.equal(restored.d.documentElement.dataset.theme,'light');restored.dom.window.close();
+});
+test('Theme remains functional when browser storage is unavailable',()=>{
+ const s=setup('index.html',{storageBlocked:true});s.d.querySelector('[data-theme-toggle]').click();assert.equal(s.d.documentElement.dataset.theme,'light');assert.deepEqual(s.failures,[]);s.dom.window.close();
+});
+test('Mobile navigation opens, focuses a link, closes with Escape, and restores focus',()=>{
+ const s=setup();const button=s.d.querySelector('[data-menu-toggle]'),nav=s.d.querySelector('#primary-nav');assert.equal(button.hidden,false);button.click();assert.equal(button.getAttribute('aria-expanded'),'true');assert.ok(nav.classList.contains('is-open'));assert.equal(s.d.activeElement,nav.querySelector('a'));s.d.dispatchEvent(new s.w.KeyboardEvent('keydown',{key:'Escape',bubbles:true}));assert.equal(button.getAttribute('aria-expanded'),'false');assert.equal(s.d.activeElement,button);button.click();s.d.querySelector('h1').click();assert.equal(button.getAttribute('aria-expanded'),'false');button.click();const link=nav.querySelector('a');link.addEventListener('click',e=>e.preventDefault());link.click();assert.equal(button.getAttribute('aria-expanded'),'false');assert.deepEqual(s.failures,[]);s.dom.window.close();
+});
+test('Contact section has an active navigation indicator on direct hash links',()=>{
+ const s=setup('about.html',{url:'https://portfolio.example/about.html#contact'});const nav=s.d.querySelector('#primary-nav');assert.equal(nav.querySelector('[aria-current]').dataset.nav,'contact');assert.equal(nav.querySelector('[aria-current]').getAttribute('aria-current'),'location');s.dom.window.close();
+});
+test('Floating contact menu is native, closes on outside click and Escape, and keeps focus',()=>{
+ const s=setup();const details=s.d.querySelector('.contact-popover'),summary=details.querySelector('summary');summary.click();assert.equal(details.open,true);s.d.dispatchEvent(new s.w.KeyboardEvent('keydown',{key:'Escape',bubbles:true}));assert.equal(details.open,false);assert.equal(s.d.activeElement,summary);summary.click();s.d.querySelector('h1').click();assert.equal(details.open,false);summary.click();const mail=details.querySelector('a');mail.addEventListener('click',e=>e.preventDefault());mail.click();assert.equal(details.open,false);assert.equal(s.d.activeElement,summary);assert.deepEqual(s.failures,[]);s.dom.window.close();
+});
+test('Research browsing uses manual buttons and keyboard, handles edges, and schedules no autoplay',()=>{
+ const s=setup('index.html',{reduced:true});const viewport=s.d.querySelector('.research-viewport'),controls=s.d.querySelector('.gallery-controls');Object.defineProperties(viewport,{clientWidth:{value:320},scrollWidth:{value:1000},scrollLeft:{value:0,writable:true}});viewport.querySelector('.research-card').getBoundingClientRect=()=>({width:280});let calls=[];viewport.scrollBy=opts=>{calls.push(opts);viewport.scrollLeft=Math.max(0,Math.min(680,viewport.scrollLeft+opts.left));viewport.dispatchEvent(new s.w.Event('scroll'))};viewport.scrollTo=opts=>{calls.push(opts);viewport.scrollLeft=Math.max(0,Math.min(680,opts.left));viewport.dispatchEvent(new s.w.Event('scroll'))};viewport.dispatchEvent(new s.w.Event('scroll'));assert.equal(controls.hidden,false);assert.equal(s.d.querySelector('[data-gallery-prev]').disabled,true);s.d.querySelector('[data-gallery-next]').click();assert.ok(viewport.scrollLeft>0);assert.equal(calls.at(-1).behavior,'auto');viewport.dispatchEvent(new s.w.KeyboardEvent('keydown',{key:'End',bubbles:true,cancelable:true}));assert.equal(viewport.scrollLeft,680);assert.equal(s.d.querySelector('[data-gallery-next]').disabled,true);viewport.dispatchEvent(new s.w.KeyboardEvent('keydown',{key:'Home',bubbles:true,cancelable:true}));assert.equal(viewport.scrollLeft,0);assert.equal(s.scheduled,0);assert.deepEqual(s.failures,[]);s.dom.window.close();
+});
+test('Every category filters correctly, updates accessible counts, and keeps the URL shareable',()=>{
+ const s=setup('projects.html');const expected={all:10,healthcare:2,vision:5,generative:2,distributed:3,sustainability:2,cloud:3};for(const[id,count]of Object.entries(expected)){s.d.querySelector('[data-filter="'+id+'"]').click();assert.equal(s.d.querySelectorAll('[data-project]:not([hidden])').length,count,id);assert.equal(s.d.querySelector('[data-results-count]').textContent,count+' projects');assert.equal(s.d.querySelector('[data-filter="'+id+'"]').getAttribute('aria-pressed'),'true');assert.equal(new URL(s.w.location).searchParams.get('filter'),id==='all'?null:id);}assert.deepEqual(s.failures,[]);s.dom.window.close();
+});
+test('Project search combines with filters, handles empty results, and clears predictably',()=>{
+ const s=setup('projects.html');const search=s.d.querySelector('#project-search');search.value='LoRA';search.dispatchEvent(new s.w.Event('input'));assert.equal(s.d.querySelector('[data-results-count]').textContent,'1 project');assert.equal(s.d.querySelector('[data-project]:not([hidden])').dataset.project,'summarization');s.d.querySelector('[data-filter="healthcare"]').click();assert.equal(s.d.querySelector('[data-results-count]').textContent,'0 projects');assert.equal(s.d.querySelector('[data-empty]').hidden,false);s.d.querySelector('[data-clear-filters]').click();assert.equal(search.value,'');assert.equal(s.d.querySelectorAll('[data-project]:not([hidden])').length,10);assert.equal(s.d.querySelector('[data-empty]').hidden,true);assert.equal(s.d.activeElement,search);assert.equal(new URL(s.w.location).search,'');assert.deepEqual(s.failures,[]);s.dom.window.close();
+});
+test('Direct project filter links restore their state; invalid categories fail safely',()=>{
+ const s=setup('projects.html',{url:'https://portfolio.example/projects.html?filter=healthcare&q=dose'});assert.equal(s.d.querySelector('[data-filter="healthcare"]').getAttribute('aria-pressed'),'true');assert.equal(s.d.querySelector('[data-results-count]').textContent,'1 project');s.dom.window.close();const invalid=setup('projects.html',{url:'https://portfolio.example/projects.html?filter=unlisted'});assert.equal(invalid.d.querySelectorAll('[data-project]:not([hidden])').length,10);invalid.dom.window.close();
+});
+test('All detail pages contain nine technical sections, complete metadata, and no empty fake links',()=>{
+ for(const p of projectData){const dom=new JSDOM(read('work/'+p.id+'.html'));const d=dom.window.document;assert.equal(d.querySelectorAll('.project-detail-content>section').length,9);assert.equal(d.querySelector('h1').textContent,p.title);assert.ok(d.querySelector('script[type="application/ld+json"]'));for(const a of d.querySelectorAll('a'))assert.ok(a.getAttribute('href')&&a.getAttribute('href')!=='#');if(!p.repository)assert.ok(d.querySelector('#links').textContent.includes('has not been supplied'));dom.window.close();}
+});
+test('Résumé print control invokes the browser print action and uses the confirmed Ph.D. date',()=>{
+ const s=setup('resume.html');let printed=0;s.w.print=()=>printed++;s.d.querySelector('[data-print]').click();assert.equal(printed,1);assert.ok(s.d.querySelector('.resume-sheet').textContent.includes('August 2025'));assert.ok(s.d.querySelector('.resume-sheet').textContent.includes('Critical Materials Crossroads'));assert.ok(s.d.querySelector('.resume-sheet').textContent.includes('Children’s Mercy'));s.dom.window.close();
+});
+test('Styles parse and the page remains readable without animation APIs or JavaScript',()=>{
+ const errors=[];const vc=new VirtualConsole();vc.on('jsdomError',e=>errors.push(e.message));const dom=new JSDOM('<style>'+read('styles.css')+'</style>',{virtualConsole:vc});assert.deepEqual(errors,[]);dom.window.close();const s=setup('about.html',{reduced:true});assert.ok(!s.d.documentElement.classList.contains('motion-ready'));assert.ok(s.d.querySelector('#bio').textContent.includes('Computer Science and Engineering'));assert.deepEqual(s.failures,[]);s.dom.window.close();const raw=new JSDOM(read('index.html'));assert.equal(raw.window.document.querySelectorAll('.research-card').length,3);assert.equal(raw.window.document.querySelectorAll('.main-nav a').length,6);raw.window.close();
+});

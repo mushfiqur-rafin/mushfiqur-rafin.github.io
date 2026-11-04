@@ -1,0 +1,457 @@
+[
+  {
+    "id": "sair",
+    "title": "Smart Adaptive Inference Routing (SAIR)",
+    "shortTitle": "Adaptive inference routing",
+    "categories": [
+      "distributed",
+      "cloud"
+    ],
+    "status": "Research framework",
+    "featured": true,
+    "summary": "A distributed AI framework that routes inference workloads across heterogeneous servers using load and latency information.",
+    "problem": "Inference requests must be assigned to computing resources with different capabilities and changing workloads. Routing decisions need to account for resource utilization and response latency.",
+    "approach": [
+      "Consider server load and latency when assigning inference requests.",
+      "Route workloads across heterogeneous computing environments.",
+      "Explore adaptive orchestration for efficient and scalable inference."
+    ],
+    "flow": [
+      "Inference request",
+      "Load + latency context",
+      "Adaptive routing",
+      "Compute resource"
+    ],
+    "stack": [
+      "Distributed inference",
+      "Adaptive routing",
+      "Workload orchestration"
+    ],
+    "dataset": "The supplied materials describe the framework and routing criteria. A public workload trace, benchmark configuration, and experimental protocol have not been provided.",
+    "evaluation": "No quantitative latency, throughput, or accuracy measurements have been supplied for publication on this portfolio.",
+    "considerations": [
+      "Balancing latency and resource utilization across different servers.",
+      "Keeping routing decisions useful as workloads change."
+    ],
+    "lessons": "Documented project-specific lessons learned have not been supplied.",
+    "repository": null,
+    "demo": null,
+    "sources": [],
+    "evidence": "Owner-provided résumé and extended research biography."
+  },
+  {
+    "id": "ewaste-classification",
+    "title": "AI-Based E-Waste Classification",
+    "shortTitle": "E-waste recognition & classification",
+    "categories": [
+      "sustainability",
+      "vision",
+      "distributed"
+    ],
+    "status": "Ongoing research",
+    "featured": true,
+    "summary": "Computer vision and adaptive AI for electronic-waste identification, classification, and resource-aware processing within UMKC’s Critical Materials Crossroads initiative.",
+    "problem": "Electronic waste contains varied devices, materials, and visible conditions. Reliable identification and efficient processing are important steps toward intelligent sorting and potential critical materials recovery.",
+    "approach": [
+      "Use computer vision and deep learning, including ResNet, EfficientNet, and YOLO, for recognition and classification.",
+      "Combine visual understanding with intelligent resource management and adaptive inference.",
+      "Connect device recognition with downstream reuse, repair, recycling, and recovery decisions."
+    ],
+    "flow": [
+      "Device image",
+      "Vision model",
+      "Device assessment",
+      "Recovery decision"
+    ],
+    "stack": [
+      "Python",
+      "PyTorch",
+      "ResNet",
+      "EfficientNet",
+      "YOLO",
+      "Distributed AI"
+    ],
+    "dataset": "The supplied research description does not identify a publishable CMC dataset or experimental protocol. The related public smartphone repository describes a separate five-class demonstration dataset; it is not presented here as a CMC research benchmark.",
+    "evaluation": "The work is ongoing. No verified CMC classification, material-recovery, or processing-performance results have been supplied.",
+    "considerations": [
+      "Handling device and material variation without overstating generalization.",
+      "Balancing recognition quality with resource-aware inference."
+    ],
+    "lessons": "Research-specific lessons and validated recovery outcomes have not been supplied.",
+    "repository": "https://github.com/rafin3007/smartphone-ewaste-detector",
+    "repositoryLabel": "Related smartphone implementation",
+    "demo": null,
+    "sources": [],
+    "evidence": "Owner-provided CMC research description; related public repository README."
+  },
+  {
+    "id": "pediatric-imaging",
+    "title": "Pediatric Medical Imaging AI Research",
+    "shortTitle": "Pediatric medical imaging AI",
+    "categories": [
+      "healthcare",
+      "vision"
+    ],
+    "status": "Ongoing research",
+    "featured": true,
+    "summary": "AI-driven pediatric X-ray radiation dose optimization in collaboration with Children’s Mercy Hospital, with uncertainty-aware and explainable modeling.",
+    "problem": "Pediatric imaging research must consider dose, image adequacy, interpretability, and clinical context together. The goal is to support safer imaging workflows and informed clinical decision-making.",
+    "approach": [
+      "Explore deep learning, uncertainty quantification, and physics-informed modeling.",
+      "Work with radiologists on clinically interpretable image-adequacy assessment.",
+      "Study explainable AI and clinical decision support for pediatric X-ray dose optimization."
+    ],
+    "flow": [
+      "Imaging task",
+      "Model + uncertainty",
+      "Adequacy assessment",
+      "Clinical context"
+    ],
+    "stack": [
+      "Deep learning",
+      "Medical imaging",
+      "Uncertainty quantification",
+      "Explainable AI",
+      "Physics-informed modeling"
+    ],
+    "dataset": "Patient-level images, clinical datasets, and study protocols are not included in this public portfolio. No patient data or clinical system outputs are shown.",
+    "evaluation": "No public dose-reduction, image-quality, or clinical-validation metrics have been supplied. The architecture is a conceptual overview of the research workflow.",
+    "considerations": [
+      "Considering image adequacy alongside dose optimization.",
+      "Communicating uncertainty and model behavior in a clinically interpretable way."
+    ],
+    "lessons": "Project-specific clinical findings and lessons have not been supplied for public release.",
+    "repository": null,
+    "demo": null,
+    "sources": [],
+    "evidence": "Owner-provided résumé, current biography, and redesign brief."
+  },
+  {
+    "id": "summarization",
+    "title": "Faithfulness-Aware LLM Summarization",
+    "shortTitle": "Faithfulness-aware summarization",
+    "categories": [
+      "generative"
+    ],
+    "status": "Public implementation",
+    "featured": true,
+    "summary": "A scientific summarization implementation comparing FLAN-T5-small fine-tuning and LoRA adaptation, with public evaluation artifacts and documented limitations.",
+    "problem": "Scientific summaries need to remain grounded in their source. Efficient adaptation and careful evaluation are important when investigating summary quality and faithfulness.",
+    "approach": [
+      "Compare a fully fine-tuned FLAN-T5-small baseline with a LoRA-adapted model.",
+      "Tokenize source abstracts, train the models, and generate summaries.",
+      "Evaluate lexical overlap with ROUGE and inspect qualitative outputs. The broader supplied project description also includes retrieval-augmented summarization and automated faithfulness evaluation; those elements are not assumed to be present in this repository implementation."
+    ],
+    "flow": [
+      "Scientific abstract",
+      "FLAN-T5 / LoRA",
+      "Generated summary",
+      "ROUGE + review"
+    ],
+    "stack": [
+      "Python",
+      "FLAN-T5-small",
+      "LoRA",
+      "Transformers",
+      "PEFT",
+      "ROUGE"
+    ],
+    "dataset": "The public repository describes a small synthetic scientific-abstract dataset. Its documented configurations use a 512-token maximum input, a 96-token maximum output, three baseline epochs, and fifteen LoRA epochs.",
+    "evaluation": "The table reproduces the public comparison CSV. These are repository-reported results, not an independently reproduced benchmark. The training schedules differ, the dataset is synthetic, and ROUGE measures lexical overlap rather than factual consistency.",
+    "metrics": {
+      "caption": "Repository-reported evaluation on the documented synthetic setup",
+      "headers": [
+        "System",
+        "Trainable parameters",
+        "ROUGE-1",
+        "ROUGE-2",
+        "ROUGE-L"
+      ],
+      "rows": [
+        [
+          "FLAN-T5 baseline",
+          "76,961,152",
+          "0.3880",
+          "0.2361",
+          "0.3244"
+        ],
+        [
+          "LoRA-adapted FLAN-T5",
+          "1,769,472",
+          "0.7180",
+          "0.6022",
+          "0.6687"
+        ]
+      ]
+    },
+    "considerations": [
+      "A small synthetic dataset limits conclusions about real scientific writing.",
+      "ROUGE alone does not establish faithfulness, factuality, or hallucination reduction.",
+      "Different training schedules limit a controlled interpretation of the model comparison."
+    ],
+    "lessons": "The repository explicitly documents synthetic-data limitations and the difference between lexical-overlap metrics and factual consistency.",
+    "repository": "https://github.com/rafin3007/faithfulness-aware-scientific-summarization",
+    "demo": null,
+    "sources": [
+      {
+        "label": "Public README and experimental configuration",
+        "url": "https://github.com/rafin3007/faithfulness-aware-scientific-summarization#readme"
+      },
+      {
+        "label": "Public comparison CSV",
+        "url": "https://github.com/rafin3007/faithfulness-aware-scientific-summarization/blob/master/Results/results_final/base_vs_lora_comparison.csv"
+      }
+    ],
+    "evidence": "Public README and comparison CSV inspected during the audit."
+  },
+  {
+    "id": "sorting-robot",
+    "title": "Industrial Product Sorting Robot",
+    "shortTitle": "Industrial product sorting robot",
+    "categories": [
+      "vision"
+    ],
+    "status": "Engineering project",
+    "featured": false,
+    "summary": "An AI-enabled robotic sorting system that connects visual recognition and classification with automated physical sorting.",
+    "problem": "Automated sorting requires a connection between recognizing an item in an image and selecting the corresponding physical handling action.",
+    "approach": [
+      "Combine computer vision with a robotic sorting system.",
+      "Recognize and classify products before routing them to a sorting action.",
+      "Expand training data to improve recognition capability, as described in the supplied résumé."
+    ],
+    "flow": [
+      "Visual input",
+      "Item recognition",
+      "Classification",
+      "Robotic sorting"
+    ],
+    "stack": [
+      "Computer vision",
+      "Image classification",
+      "Robotics"
+    ],
+    "dataset": "The supplied résumé does not identify the item classes, dataset size, hardware configuration, or train/test protocol.",
+    "evaluation": "The supplied résumé reports that recognition accuracy improved with additional training data. No numerical comparison or reproducible evaluation record has been supplied.",
+    "considerations": [
+      "Connecting recognition decisions to a physical sorting workflow.",
+      "Accounting for the role of training-data coverage."
+    ],
+    "lessons": "Documented implementation lessons and hardware-specific findings have not been supplied.",
+    "repository": null,
+    "demo": null,
+    "sources": [],
+    "evidence": "Owner-provided résumé."
+  },
+  {
+    "id": "smartphone-assessment",
+    "title": "Smartphone Detection & Condition Assessment",
+    "shortTitle": "Smartphone detection & assessment",
+    "categories": [
+      "vision",
+      "sustainability"
+    ],
+    "status": "Public implementation",
+    "featured": false,
+    "summary": "A Streamlit smartphone assessment application with image-based model identification, visible-damage checks, specifications, and a rule-based valuation workflow.",
+    "problem": "A reusable phone assessment workflow needs to identify the device, describe visible condition, and connect those observations to product specifications and an estimated value.",
+    "approach": [
+      "Use a fine-tuned ResNet model for smartphone identification.",
+      "Apply OpenCV checks for screen, display, scratch, body, and camera-lens damage, as documented in the public repository.",
+      "Combine visible condition with specifications and user-supplied factors in a rule-based valuation workflow.",
+      "Provide upload and webcam interfaces through Streamlit."
+    ],
+    "flow": [
+      "Photo / webcam",
+      "ResNet identification",
+      "Condition checks",
+      "Specs + valuation"
+    ],
+    "stack": [
+      "Python",
+      "PyTorch",
+      "ResNet-50 / 101",
+      "Streamlit",
+      "OpenCV",
+      "Pillow"
+    ],
+    "dataset": "The public README documents a five-class demonstration dataset of approximately 1,750 smartphone images and a 70% / 15% / 15% train/validation/test split. This is a repository description, not an independently inspected dataset audit.",
+    "evaluation": "No verified classification accuracy, damage-detection benchmark, or market-price validation is published in the inspected README. The valuation factors are heuristic and should not be interpreted as a validated pricing model.",
+    "considerations": [
+      "Visible-image checks cannot establish hidden device condition.",
+      "Demonstration-model coverage is narrower than the range of phones in practical use.",
+      "Heuristic valuation requires a clear distinction from validated market-price prediction."
+    ],
+    "lessons": "The public implementation separates model identification, visible-condition checks, and valuation factors; quantitative validation details remain unspecified.",
+    "repository": "https://github.com/rafin3007/smartphone-ewaste-detector",
+    "demo": null,
+    "sources": [
+      {
+        "label": "Public implementation documentation",
+        "url": "https://github.com/rafin3007/smartphone-ewaste-detector#readme"
+      }
+    ],
+    "evidence": "Public README and owner-provided résumé."
+  },
+  {
+    "id": "object-tracking",
+    "title": "Faster R-CNN + DeepSORT Object Tracking",
+    "shortTitle": "Object detection & tracking",
+    "categories": [
+      "vision"
+    ],
+    "status": "Engineering project",
+    "featured": false,
+    "summary": "Real-time pedestrian detection and multi-object tracking using Faster R-CNN for detections and DeepSORT for association across frames.",
+    "problem": "Video understanding requires both finding people in individual frames and associating detections over time.",
+    "approach": [
+      "Detect pedestrians in video frames with Faster R-CNN.",
+      "Associate detections across frames using DeepSORT.",
+      "Maintain a multi-object tracking workflow for pedestrian video."
+    ],
+    "flow": [
+      "Video frames",
+      "Faster R-CNN",
+      "DeepSORT association",
+      "Tracked objects"
+    ],
+    "stack": [
+      "Faster R-CNN",
+      "DeepSORT",
+      "Object detection",
+      "Multi-object tracking"
+    ],
+    "dataset": "The supplied materials do not identify a public video dataset, camera setup, or tracking benchmark.",
+    "evaluation": "No measured frames-per-second, detection accuracy, or tracking metrics have been supplied.",
+    "considerations": [
+      "Associating detections consistently across successive frames.",
+      "Separating detection performance from tracking performance in evaluation."
+    ],
+    "lessons": "Project-specific tracking lessons have not been supplied.",
+    "repository": null,
+    "demo": null,
+    "sources": [],
+    "evidence": "Owner-provided résumé."
+  },
+  {
+    "id": "edge-cloud",
+    "title": "Adaptive Edge–Cloud AI",
+    "shortTitle": "Adaptive edge–cloud inference",
+    "categories": [
+      "distributed",
+      "cloud"
+    ],
+    "status": "Research exploration",
+    "featured": false,
+    "summary": "Uncertainty-aware inference offloading between edge and cloud resources, examining latency–accuracy trade-offs under quality-of-service constraints.",
+    "problem": "Keeping every request at the edge or sending every request to the cloud can create different latency and accuracy trade-offs. Adaptive offloading explores where inference is most appropriate for a request.",
+    "approach": [
+      "Use uncertainty awareness when considering edge-versus-cloud placement.",
+      "Consider latency, accuracy, and quality-of-service constraints.",
+      "Explore adaptive offloading between available computing resources."
+    ],
+    "flow": [
+      "Inference request",
+      "Uncertainty + QoS",
+      "Placement decision",
+      "Edge / cloud"
+    ],
+    "stack": [
+      "Edge–cloud AI",
+      "Uncertainty awareness",
+      "Adaptive offloading",
+      "Quality of service"
+    ],
+    "dataset": "No public workload, network model, edge-device specification, or experimental configuration has been supplied.",
+    "evaluation": "No measured latency–accuracy curves or offloading-performance results have been supplied.",
+    "considerations": [
+      "Balancing latency, accuracy, and computing-resource constraints.",
+      "Evaluating uncertainty-aware decisions under changing conditions."
+    ],
+    "lessons": "Documented experimental lessons have not been supplied.",
+    "repository": null,
+    "demo": null,
+    "sources": [],
+    "evidence": "Owner-provided résumé."
+  },
+  {
+    "id": "spam-detection",
+    "title": "Cloud-Based Spam/Ham Detection",
+    "shortTitle": "Cloud-based message classification",
+    "categories": [
+      "cloud",
+      "generative"
+    ],
+    "status": "Engineering project",
+    "featured": false,
+    "summary": "A cloud-based classification platform combining traditional machine learning and language-model components to distinguish spam from legitimate messages.",
+    "problem": "Message classification combines model decisions with an application infrastructure that can support automated processing.",
+    "approach": [
+      "Combine traditional machine-learning methods with language-model components.",
+      "Classify messages into spam and legitimate-message categories.",
+      "Connect the classification workflow to cloud infrastructure."
+    ],
+    "flow": [
+      "Message input",
+      "ML / LLM processing",
+      "Classification",
+      "Cloud application"
+    ],
+    "stack": [
+      "Machine learning",
+      "LLMs",
+      "Cloud computing",
+      "Classification"
+    ],
+    "dataset": "The supplied materials do not identify the message corpus, class distribution, data-handling protocol, or cloud deployment configuration.",
+    "evaluation": "No precision, recall, false-positive rate, or scalability measurements have been supplied.",
+    "considerations": [
+      "Considering false positives as well as detection quality.",
+      "Separating classification behavior from cloud-system performance."
+    ],
+    "lessons": "Project-specific deployment and evaluation lessons have not been supplied.",
+    "repository": null,
+    "demo": null,
+    "sources": [],
+    "evidence": "Owner-provided résumé."
+  },
+  {
+    "id": "healthcare-analytics",
+    "title": "Healthcare Predictive Analytics",
+    "shortTitle": "Healthcare predictive analytics",
+    "categories": [
+      "healthcare"
+    ],
+    "status": "Public overview",
+    "featured": false,
+    "summary": "An overview of healthcare modeling experience described in the supplied biography, including patient-outcome and hospital-readmission prediction.",
+    "problem": "Healthcare predictive modeling investigates relationships between available data and defined clinical outcomes. A specific task definition, study design, and validation protocol are needed to assess any model’s value.",
+    "approach": [
+      "The supplied biography describes work on patient-outcome and hospital-readmission predictive models.",
+      "It also identifies uncertainty-aware and physics-informed approaches within the broader healthcare AI work.",
+      "A task-specific implementation and study protocol have not been supplied for this public overview."
+    ],
+    "flow": [
+      "Defined research task",
+      "Data protocol",
+      "Predictive modeling",
+      "Validation plan"
+    ],
+    "stack": [
+      "Predictive modeling",
+      "Healthcare informatics",
+      "Machine learning"
+    ],
+    "dataset": "No patient data, clinical cohort, features, or identifiable records are included. A public experimental setup has not been supplied.",
+    "evaluation": "No outcome-prediction or readmission-performance metrics have been supplied.",
+    "considerations": [
+      "Defining an appropriate outcome and validation design.",
+      "Communicating uncertainty and limits of generalization."
+    ],
+    "lessons": "Specific study findings and lessons have not been supplied for public release.",
+    "repository": null,
+    "demo": null,
+    "sources": [],
+    "evidence": "Owner-provided extended About Me biography."
+  }
+]

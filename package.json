@@ -1,0 +1,8 @@
+{
+  "name":"rafin-academic-portfolio",
+  "private":true,
+  "type":"module",
+  "engines":{"node":">=24"},
+  "scripts":{"build":"node scripts/build.mjs","check":"node scripts/check.mjs","test":"node --test tests/interactions.cjs","serve":"node scripts/serve.mjs","verify:live":"node scripts/verify-live.mjs"},
+  "devDependencies":{"jsdom":"30.1.3"}
+}
