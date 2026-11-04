@@ -2,12 +2,12 @@
 
 ## Automated checks completed
 
-- [x] Dependency-free source validation across 15 HTML pages: local files, anchors, unique IDs, one H1, unique titles/descriptions, social metadata, and structured profile data.
-- [x] All ten detailed projects contain the nine requested technical sections.
+- [x] Dependency-free source validation across 18 HTML pages: local files, anchors, unique IDs, one H1, unique titles/descriptions, social metadata, and structured profile data.
+- [x] All thirteen detailed projects contain the nine requested technical sections.
 - [x] Main navigation has Home, Research, Projects, About, Résumé, and Contact, with appropriate active indicators and valid relative links on detail pages.
 - [x] Confirmed August 2025 Ph.D. start date appears consistently in About and the résumé.
 - [x] No phone number, patient-level data, invented publication records, or invented performance measurements are included.
-- [x] Twelve DOM interaction tests pass: themes and storage fallback, mobile-menu focus and Escape, contact navigation, floating controls, manual research browsing, filters, search, URL state, detail views, print invocation, and nonanimated fallbacks.
+- [x] Thirteen DOM interaction tests pass: themes and storage fallback, mobile-menu focus and Escape, contact navigation, floating controls, manual research browsing, filters, search, URL state, detail views, print invocation, and nonanimated fallbacks.
 - [x] CSS parses; key body, muted, secondary, accent, and button color pairs pass a 4.5:1 contrast threshold in both themes. This is not a claim of a complete WCAG conformance audit.
 - [x] All image elements specify dimensions and alt attributes. Noncritical images lazy-load, and the portrait uses responsive WebP files with high fetch priority.
 - [x] Portrait files are 43,038 bytes at 720px and 12,574 bytes at 360px. The supplied original remains unchanged.
@@ -50,11 +50,15 @@ Reduced-motion preferences disable optional reveal effects, and research browsin
 
 ## Missing academic/project inputs
 
-- Publication titles, authors, venues, year, DOI/URL, type, and verified status. Supported types: Journal article, Conference paper, Preprint, Manuscript. Supported statuses: Published, Accepted, Preprint, Under review.
+- Publications are intentionally omitted because the owner currently has none. No publication information is needed for this version.
 - Public repositories and live demo URLs for projects that currently have no supplied link.
 - Approved datasets/experimental setups, quantitative evaluations, genuine screenshots cleared for sharing, and documented lessons for the remaining research projects.
 - Clinical results or study details only if approved for public release. The portfolio currently provides high-level research overviews and conceptual workflows.
 
 ## Evidence
 
-The summarization evaluation table is attributed to the public comparison CSV on the repository’s `master` branch. It is labeled as repository-reported, with the synthetic dataset and unequal training schedules explained. The smartphone project’s dataset and heuristic valuation descriptions are attributed to its README. Other results remain unreported where no supporting records were supplied.
+The summarization evaluation table is attributed to the public comparison CSV on the repository’s `master` branch. It is labeled as repository-reported, with the synthetic dataset and unequal training schedules explained. The current smartphone project is documented from its application, damage module, and requirements; the older ResNet setup is distinguished from that current implementation. Dataset Lab, Smart Image Scraper Agent, and the mushroom classifier are based on their public READMEs and source. The classifier scores are labeled as single-split notebook observations, with preprocessing limitations explained. Other results remain unreported where no supporting records were supplied.
+
+## Latest GitHub review
+
+Reviewed the six public project repositories listed under rafin3007. The gallery includes thirteen project overviews. A genuine summarization evaluation plot is used with attribution. Publications, its navigation entry, and placeholder publication text are removed. Project resources are labeled Code & Resources.

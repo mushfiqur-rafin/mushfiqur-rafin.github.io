@@ -28,7 +28,7 @@
       "Workload orchestration"
     ],
     "dataset": "The supplied materials describe the framework and routing criteria. A public workload trace, benchmark configuration, and experimental protocol have not been provided.",
-    "evaluation": "No quantitative latency, throughput, or accuracy measurements have been supplied for publication on this portfolio.",
+    "evaluation": "No quantitative latency, throughput, or accuracy measurements have been supplied for this portfolio.",
     "considerations": [
       "Balancing latency and resource utilization across different servers.",
       "Keeping routing decisions useful as workloads change."
@@ -71,17 +71,26 @@
       "YOLO",
       "Distributed AI"
     ],
-    "dataset": "The supplied research description does not identify a publishable CMC dataset or experimental protocol. The related public smartphone repository describes a separate five-class demonstration dataset; it is not presented here as a CMC research benchmark.",
+    "dataset": "A public CMC research dataset or experimental protocol has not been supplied. Related smartphone implementations are documented separately: the earlier ResNet demonstration repository contains 1,750 image files across five classes, while the newer application loads a configurable classifier checkpoint. Those implementations are not presented as a validated CMC research benchmark.",
     "evaluation": "The work is ongoing. No verified CMC classification, material-recovery, or processing-performance results have been supplied.",
     "considerations": [
       "Handling device and material variation without overstating generalization.",
       "Balancing recognition quality with resource-aware inference."
     ],
     "lessons": "Research-specific lessons and validated recovery outcomes have not been supplied.",
-    "repository": "https://github.com/rafin3007/smartphone-ewaste-detector",
-    "repositoryLabel": "Related smartphone implementation",
+    "repository": "https://github.com/rafin3007/smartphone-ai-detector",
+    "repositoryLabel": "Related recognition and component-reference application",
     "demo": null,
-    "sources": [],
+    "sources": [
+      {
+        "label": "Related public smartphone implementation",
+        "url": "https://github.com/rafin3007/smartphone-ai-detector"
+      },
+      {
+        "label": "Earlier public demonstration dataset",
+        "url": "https://github.com/rafin3007/smartphone-ewaste-detector"
+      }
+    ],
     "evidence": "Owner-provided CMC research description; related public repository README."
   },
   {
@@ -200,9 +209,28 @@
       {
         "label": "Public comparison CSV",
         "url": "https://github.com/rafin3007/faithfulness-aware-scientific-summarization/blob/master/Results/results_final/base_vs_lora_comparison.csv"
+      },
+      {
+        "label": "Recorded evaluation plot",
+        "url": "https://github.com/rafin3007/faithfulness-aware-scientific-summarization/blob/master/Results/results_final/base_vs_lora_rouge.png"
+      },
+      {
+        "label": "Experiment notebook",
+        "url": "https://github.com/rafin3007/faithfulness-aware-scientific-summarization/blob/master/LoRA_Integrated_Faithfulness_Aware_Scientific_Summarization_using_Large_Language_Models.ipynb"
+      },
+      {
+        "label": "Recorded project demonstration",
+        "url": "https://github.com/rafin3007/faithfulness-aware-scientific-summarization/blob/master/Presentation_Demo_Video.mp4"
       }
     ],
-    "evidence": "Public README and comparison CSV inspected during the audit."
+    "evidence": "Public README and comparison CSV inspected during the audit.",
+    "resultImage": {
+      "src": "assets/evidence/summarization-rouge.png",
+      "width": 800,
+      "height": 500,
+      "alt": "Repository plot comparing baseline and LoRA ROUGE-1, ROUGE-2, and ROUGE-L scores",
+      "caption": "Genuine plot from the public repository. Results use the documented synthetic setup and different training schedules; they are not independently reproduced."
+    }
   },
   {
     "id": "sorting-robot",
@@ -253,45 +281,56 @@
     ],
     "status": "Public implementation",
     "featured": false,
-    "summary": "A Streamlit smartphone assessment application with image-based model identification, visible-damage checks, specifications, and a rule-based valuation workflow.",
+    "summary": "A Streamlit application combining configurable PyTorch/timm smartphone recognition, live WebRTC video, visible-damage analysis, and model-linked specification, component, and valuation references.",
     "problem": "A reusable phone assessment workflow needs to identify the device, describe visible condition, and connect those observations to product specifications and an estimated value.",
     "approach": [
-      "Use a fine-tuned ResNet model for smartphone identification.",
-      "Apply OpenCV checks for screen, display, scratch, body, and camera-lens damage, as documented in the public repository.",
-      "Combine visible condition with specifications and user-supplied factors in a rule-based valuation workflow.",
-      "Provide upload and webcam interfaces through Streamlit."
+      "Load a checkpoint-defined classifier with PyTorch and timm. The inspected loader uses the checkpoint model_name and falls back to ConvNeXt V2 Tiny when that field is absent.",
+      "Run top-k image predictions with image upload, camera capture, and live WebRTC video support.",
+      "Analyze visible cracks, scratches, display, body, and camera-lens damage with OpenCV routines; display crack and scratch overlays.",
+      "Use the predicted phone model to look up specifications, expected internal components, estimated metal content, and rule-based valuation references. These are model-linked database estimates, not measurements of hidden components or recovered materials.",
+      "Provide a guided manual valuation workflow alongside the image-based interface. The earlier public PhoneWorth project supplies a separate ResNet-50/101 implementation."
     ],
     "flow": [
-      "Photo / webcam",
-      "ResNet identification",
-      "Condition checks",
-      "Specs + valuation"
+      "Photo / live video",
+      "PyTorch + timm",
+      "Visible condition",
+      "Model-linked references"
     ],
     "stack": [
       "Python",
       "PyTorch",
-      "ResNet-50 / 101",
+      "timm",
       "Streamlit",
+      "WebRTC",
       "OpenCV",
-      "Pillow"
+      "Pandas",
+      "Hugging Face Hub"
     ],
-    "dataset": "The public README documents a five-class demonstration dataset of approximately 1,750 smartphone images and a 70% / 15% / 15% train/validation/test split. This is a repository description, not an independently inspected dataset audit.",
-    "evaluation": "No verified classification accuracy, damage-detection benchmark, or market-price validation is published in the inspected README. The valuation factors are heuristic and should not be interpreted as a validated pricing model.",
+    "dataset": "The current application loads classifier metadata from its checkpoint and can retrieve model files through Hugging Face Hub. The inspected application does not define a full training protocol for that checkpoint. Separately, the earlier ResNet repository contains 1,750 demonstration images across five class folders; its training code uses a 70/15/15 split, 224px inputs, 15 epochs, a batch size of 8, and Adam at a 0.0001 learning rate.",
+    "evaluation": "The inspected current app and damage-analysis modules do not provide a classification or damage-detection benchmark. The earlier ResNet training script calculates test accuracy and a classification report, but recorded numerical results are not included in the inspected training source. Component and metal-content lookups and pricing factors remain reference estimates rather than validated measurements.",
     "considerations": [
-      "Visible-image checks cannot establish hidden device condition.",
-      "Demonstration-model coverage is narrower than the range of phones in practical use.",
-      "Heuristic valuation requires a clear distinction from validated market-price prediction."
+      "Checkpoint metadata determines the recognition architecture; the newer application should not be described as always using the older ResNet model.",
+      "Image-based damage routines and reference lookups need to be distinguished from hidden-condition assessment and material measurement.",
+      "The application includes demonstration and placeholder visual helpers; those are not used as genuine system-output screenshots in this portfolio."
     ],
-    "lessons": "The public implementation separates model identification, visible-condition checks, and valuation factors; quantitative validation details remain unspecified.",
-    "repository": "https://github.com/rafin3007/smartphone-ewaste-detector",
+    "lessons": "The public code separates classifier inference, visible-condition analysis, structured component references, and manual valuation into distinct workflows. Quantitative validation remains unreported in the inspected application files.",
+    "repository": "https://github.com/rafin3007/smartphone-ai-detector",
     "demo": null,
     "sources": [
       {
-        "label": "Public implementation documentation",
+        "label": "Current recognition and valuation application",
+        "url": "https://github.com/rafin3007/smartphone-ai-detector/blob/main/app.py"
+      },
+      {
+        "label": "Visible-damage analysis module",
+        "url": "https://github.com/rafin3007/smartphone-ai-detector/blob/main/damage_detection.py"
+      },
+      {
+        "label": "Earlier ResNet implementation and dataset documentation",
         "url": "https://github.com/rafin3007/smartphone-ewaste-detector#readme"
       }
     ],
-    "evidence": "Public README and owner-provided résumé."
+    "evidence": "Current public application, damage module, requirements, earlier ResNet training code, and the public demonstration-image tree inspected directly."
   },
   {
     "id": "object-tracking",
@@ -453,5 +492,195 @@
     "demo": null,
     "sources": [],
     "evidence": "Owner-provided extended About Me biography."
+  },
+  {
+    "id": "smartphone-dataset-lab",
+    "title": "Smartphone Dataset Lab",
+    "shortTitle": "Smartphone dataset preparation",
+    "categories": [
+      "data",
+      "vision"
+    ],
+    "status": "Public implementation",
+    "featured": false,
+    "summary": "A Streamlit tool for collecting and labeling smartphone images, organizing model-specific datasets, recording metadata, and viewing per-class collection statistics.",
+    "problem": "Computer vision experiments need consistently labeled and organized image collections. A collection interface can reduce the manual work of assigning images to phone models and preparing training directories.",
+    "approach": [
+      "Upload smartphone images and assign existing or new model labels.",
+      "Infer a brand from the model name and save images into structured model-specific directories.",
+      "Record image metadata and show collection statistics by class.",
+      "The source also contains a YOLO-style export helper that writes a full-image bounding-box placeholder; that helper is not a genuine object-box annotation workflow."
+    ],
+    "flow": [
+      "Upload image",
+      "Assign model label",
+      "Save image + metadata",
+      "Review class counts"
+    ],
+    "stack": [
+      "Python",
+      "Streamlit",
+      "Pillow",
+      "Filesystem metadata"
+    ],
+    "dataset": "The app builds a user-labeled smartphone image collection. No fixed training dataset or independent annotation-quality study is included in the reviewed README and app source.",
+    "evaluation": "The public repository documents data-collection functionality, not a trained-model accuracy benchmark. Full-image bounding-box placeholders should not be treated as validated detection annotations.",
+    "considerations": [
+      "Keep class labels and directory organization consistent across collection sessions.",
+      "Distinguish class labeling from detailed object detection annotation."
+    ],
+    "lessons": "The implementation makes image collection and labeling explicit; the public source does not include a separate written lessons-learned report.",
+    "repository": "https://github.com/rafin3007/smartphone-dataset-tool",
+    "demo": null,
+    "sources": [
+      {
+        "label": "Dataset Lab documentation",
+        "url": "https://github.com/rafin3007/smartphone-dataset-tool#readme"
+      },
+      {
+        "label": "Public Streamlit implementation",
+        "url": "https://github.com/rafin3007/smartphone-dataset-tool/blob/main/app.py"
+      }
+    ],
+    "evidence": "Public README and Streamlit app source inspected directly."
+  },
+  {
+    "id": "smart-image-scraper",
+    "title": "Smart Image Scraper Agent",
+    "shortTitle": "Guided image collection",
+    "categories": [
+      "data",
+      "vision"
+    ],
+    "status": "Public implementation",
+    "featured": false,
+    "summary": "A full-stack guided image-collection application with query generation, multi-source retrieval, quality filtering, user-selected downloads, and metadata export.",
+    "problem": "Building a useful product-image collection involves translating a user’s intent into searches, screening image quality, removing duplicates, and keeping source metadata organized.",
+    "approach": [
+      "Guide the user through a questionnaire and generate product-image search queries.",
+      "Collect candidate images from DuckDuckGo, Bing, and eBay through separate source adapters.",
+      "Filter images using resolution checks, OpenCV blur detection, and perceptual-hash deduplication.",
+      "Show a React gallery, allow user selection, and export selected images as ZIP files with CSV or JSON metadata."
+    ],
+    "flow": [
+      "Guided requirements",
+      "Multi-source retrieval",
+      "Quality + dedup filters",
+      "Review + export"
+    ],
+    "stack": [
+      "Python",
+      "FastAPI",
+      "React",
+      "Vite",
+      "OpenCV",
+      "Pillow",
+      "SQLite",
+      "httpx"
+    ],
+    "dataset": "The app collects product-image candidates for user review rather than shipping a fixed evaluation dataset. The public README describes metadata such as source URL, dimensions, condition, and timestamp.",
+    "evaluation": "The inspected documentation describes the collection and filtering workflow. It does not provide a measured retrieval-quality, deduplication, or scaling benchmark.",
+    "considerations": [
+      "Web-source markup and availability can change.",
+      "Quality thresholds and perceptual hashes need to be understood as collection filters rather than semantic labels.",
+      "Source references and user review remain part of the collection workflow."
+    ],
+    "lessons": "The repository documents separate retrieval, filtering, review, and export components, with source-specific troubleshooting notes. No independent performance study is reported.",
+    "repository": "https://github.com/rafin3007/user-instructed-ai-image-scrapper",
+    "demo": null,
+    "sources": [
+      {
+        "label": "Public application documentation and architecture",
+        "url": "https://github.com/rafin3007/user-instructed-ai-image-scrapper#readme"
+      }
+    ],
+    "evidence": "Public README, documented application structure, API routes, and technology stack."
+  },
+  {
+    "id": "mushroom-classification",
+    "title": "Poisonous Mushroom Classification",
+    "shortTitle": "Tabular mushroom classification",
+    "categories": [
+      "machinelearning"
+    ],
+    "status": "Course project",
+    "featured": false,
+    "summary": "A CSE445 machine-learning course project comparing logistic regression, RBF support-vector machines, and multilayer perceptrons on structured mushroom feature data.",
+    "problem": "The notebook investigates binary classification from categorical mushroom attributes and compares several model configurations on a recorded train/test split.",
+    "approach": [
+      "Load mushrooms.csv and label-encode categorical columns.",
+      "Standardize the feature matrix, then create an 80/20 train/test split as implemented in the notebook.",
+      "Compare logistic-regression regularization values, RBF-SVM settings, and neural-network hidden-layer configurations.",
+      "Inspect recorded test-set score outputs for the compared estimators."
+    ],
+    "flow": [
+      "Categorical features",
+      "Encode + standardize",
+      "Compare classifiers",
+      "Recorded test scores"
+    ],
+    "stack": [
+      "Python",
+      "scikit-learn",
+      "Pandas",
+      "NumPy",
+      "Logistic regression",
+      "RBF SVM",
+      "MLP"
+    ],
+    "dataset": "The notebook loads a mushrooms.csv file from an input dataset path and uses an 80/20 split. The dataset itself is not included among the inspected top-level repository files. StandardScaler is fitted before the split and no fixed split seed is shown.",
+    "evaluation": "The table contains the notebook’s recorded test-set score outputs. These are single-split observations, not an independently reproduced or leakage-controlled benchmark. Because scaling is fitted before the split, the recorded setup requires methodological care when interpreting generalization.",
+    "metrics": {
+      "caption": "Recorded notebook scores for the implemented single split",
+      "headers": [
+        "Model configuration",
+        "Recorded test score"
+      ],
+      "rows": [
+        [
+          "Logistic regression, C=0.1",
+          "0.9532"
+        ],
+        [
+          "RBF SVM, C=10",
+          "1.0000"
+        ],
+        [
+          "MLP, 128 × 128 hidden layers",
+          "1.0000"
+        ],
+        [
+          "Logistic regression, C=10",
+          "0.9655"
+        ],
+        [
+          "RBF SVM, C=0.1",
+          "0.9945"
+        ],
+        [
+          "MLP, 3 hidden units",
+          "0.9926"
+        ]
+      ]
+    },
+    "considerations": [
+      "Fit preprocessing on training data when designing a leakage-controlled evaluation.",
+      "Use a reproducible split and additional validation before generalizing from a single recorded score.",
+      "Model-comparison outputs should be interpreted within the notebook’s educational setup."
+    ],
+    "lessons": "The notebook demonstrates how model settings affect recorded scores. A separate written lessons-learned discussion is not included in the inspected material.",
+    "repository": "https://github.com/rafin3007/CSE445",
+    "demo": null,
+    "sources": [
+      {
+        "label": "Public course-project README",
+        "url": "https://github.com/rafin3007/CSE445#readme"
+      },
+      {
+        "label": "Notebook with implementation and recorded outputs",
+        "url": "https://github.com/rafin3007/CSE445/blob/main/cse445-poisonous-mushroom-classification.ipynb"
+      }
+    ],
+    "evidence": "Public CSE445 README and notebook cells and recorded test-set outputs inspected without executing the notebook."
   }
 ]

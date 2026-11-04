@@ -8,7 +8,7 @@ The audit inspected the existing HTML, CSS, JavaScript, supplied résumé and bi
 - Navigation had no dedicated mobile disclosure and no theme switch. The redesign adds keyboard-accessible mobile navigation and persistent light/dark preferences.
 - The existing slider started automatically. The research cards now support manual horizontal browsing on narrow screens without forced motion.
 - The project list had no category filters, detailed case-study pages, or genuine repository links. Shared project data now drives a filterable gallery and static, individually addressable details.
-- The site lacked structured scholarly metadata, a sitemap, and robots.txt. These are generated with the pages.
+- The site lacked structured profile metadata, a sitemap, and robots.txt. These are generated with the pages.
 - The portrait was approximately 1.98 MB. Responsive WebP variants are 43,038 and 12,574 bytes; the original image remains unchanged.
 - The brief’s Fall 2026 Ph.D. date conflicted with the original résumé. The owner directly confirmed **August 2025**, which is used consistently.
 - Earlier biography claims did not always appear in the résumé’s research profile. The profile now includes healthcare AI and the CMC sustainability work.
@@ -19,8 +19,12 @@ The audit inspected the existing HTML, CSS, JavaScript, supplied résumé and bi
 - The scientific summarization repository provides a comparison CSV. Its raw values are reproduced with attribution and the documented synthetic-data and differing-training-schedule limitations. The README’s ambiguous “+33%” headline is not used.
 - The summarization README refers to a run_config.json that was not available at the referenced path. No independent experiment reproduction is claimed.
 - No publication citations, verified statuses, clinical results, private datasets, or live demonstration URLs were supplied. The portfolio does not invent them.
-- Project graphics are conceptual workflows derived from the supplied descriptions. They are labeled as such and are not represented as screenshots or measured system outputs.
+- Workflow diagrams are conceptual graphics derived from the supplied descriptions and labeled accordingly. The summarization evaluation plot is a genuine repository artifact with attribution and experimental context.
 
 ## Maintainer inputs still useful
 
-Publication citations and status; public repositories or demos for the remaining projects; approved experimental setups; task-specific results; genuine screenshots cleared for public use; documented project-specific lessons.
+Public repositories or demos for the remaining research projects; approved experimental setups; task-specific results; genuine screenshots cleared for public use; documented project-specific lessons.
+
+## Owner-directed GitHub update
+
+The owner confirmed there are no publications, so the Publications section, its navigation link, and placeholders were removed. The current smartphone-ai-detector application is distinguished from the earlier ResNet/PhoneWorth implementation. New documented entries cover Smartphone Dataset Lab, Smart Image Scraper Agent, and CSE445 mushroom classification. The actual summarization result plot is included with its repository context. The mushroom notebook fits StandardScaler before its split and does not specify a fixed split seed; its recorded scores are contextualized rather than presented as a controlled benchmark.
