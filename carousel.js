@@ -24,7 +24,7 @@
   function schedule() {
     window.clearTimeout(timer);
     if (playing && !hovered && !document.hidden) {
-      timer = window.setTimeout(() => showSlide(current + 1), 7000);
+      timer = window.setTimeout(() => showSlide(current + 1), 10000);
     }
   }
 
@@ -48,6 +48,8 @@
       else tab.removeAttribute('aria-current');
     });
     status.textContent = `${slides[current].dataset.title}, slide ${current + 1} of ${slides.length}`;
+    const position = carousel.querySelector('.carousel-position');
+    if (position) position.textContent = `${String(current + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
     schedule();
   }
 

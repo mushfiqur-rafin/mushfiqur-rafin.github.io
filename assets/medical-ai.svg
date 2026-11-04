@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" fill="none">
+<defs><radialGradient id="g"><stop stop-color="#294b3c"/><stop offset="1" stop-color="#111d17"/></radialGradient><linearGradient id="f" x1="120" y1="80" x2="480" y2="420"><stop stop-color="#385d46"/><stop offset="1" stop-color="#1b3326"/></linearGradient><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" stroke="#83af87" stroke-opacity=".07"/></pattern></defs>
+<rect width="640" height="480" fill="#111d17"/><rect width="640" height="480" fill="url(#g)"/><rect width="640" height="480" fill="url(#grid)"/>
+<g opacity=".35" transform="rotate(-8 285 230)"><rect x="118" y="67" width="254" height="326" rx="17" fill="#172d20" stroke="#577e54"/></g>
+<rect x="176" y="58" width="275" height="342" rx="16" fill="url(#f)" stroke="#91b17d" stroke-opacity=".7"/>
+<rect x="194" y="78" width="239" height="277" rx="7" fill="#11261a" stroke="#729868" stroke-opacity=".35"/>
+<path d="M313 115v76m-1-49-18 38m20-38 18 38" stroke="#b8cf9b" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+<path d="M289 162c-17-17-34-8-44 12-15 29-23 70-15 105 5 23 24 20 45 10 14-6 19-14 18-34l-1-73c0-10 1-15-3-20Z" fill="#91b784" fill-opacity=".16" stroke="#a7c598" stroke-width="2"/>
+<path d="M337 162c17-17 34-8 44 12 15 29 23 70 15 105-5 23-24 20-45 10-14-6-19-14-18-34l1-73c0-10-1-15 3-20Z" fill="#91b784" fill-opacity=".16" stroke="#a7c598" stroke-width="2"/>
+<g stroke="#7da773" stroke-opacity=".25"><path d="M238 198h58m-62 22h62m-64 22h64m-61 22h61m36-66h58m-58 22h62m-62 22h64m-64 22h61"/></g>
+<rect x="211" y="131" width="205" height="184" rx="5" stroke="#ddbd96" stroke-dasharray="4 7" opacity=".6"/>
+<path d="M215 140v-13h13m174 0h13v13m0 164v13h-13m-174 0h-13v-13" stroke="#eed1a6" stroke-width="2"/>
+<circle cx="353" cy="238" r="21" stroke="#ddbd96" stroke-width="1.5"/><circle cx="353" cy="238" r="31" stroke="#ddbd96" stroke-opacity=".24"/><path d="m371 224 90-54h59" stroke="#ddbd96" stroke-opacity=".7"/>
+<rect x="453" y="123" width="136" height="69" rx="9" fill="#243c29" stroke="#657e4e"/><path d="M467 144h73m-73 11h103m-103 11h55" stroke="#b2c79a" stroke-opacity=".6"/>
+<rect x="91" y="318" width="154" height="70" rx="9" fill="#213926" stroke="#637d4d"/><path d="m107 356 14-12 13 15 18-25 16 15 14-7 16 19 15-14" stroke="#c6cba0" stroke-width="2"/>
+<path d="M197 328v-34l42-17" stroke="#b6c38f" stroke-opacity=".6"/>
+<circle cx="313" cy="377" r="3" fill="#ddbd96"/><path d="M278 377h24m24 0h24" stroke="#9fb38b" stroke-opacity=".45"/>
+<text x="38" y="439" fill="#a6c097" font-family="Arial,sans-serif" font-size="10" letter-spacing="2.4">MEDICAL IMAGING / EXPLAINABLE AI</text><path d="M488 435h107" stroke="#79916a" stroke-opacity=".4"/><circle cx="603" cy="435" r="3" fill="#ddbd96"/>
+</svg>

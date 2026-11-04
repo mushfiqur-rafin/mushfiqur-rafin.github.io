@@ -2,10 +2,8 @@
 
 Personal research portfolio: https://rafin3007.github.io/
 
-Four main pages: `index.html` (Home), `research.html`, `projects.html`, and `about.html` (About & Contact). The printable résumé is `resume.html`.
+Four main pages: Home, Research, Projects, and About & Contact. The complete homepage bio is static and always readable. The About page contains the supplied extended biography, followed by experience, education, skills, service, and contact details.
 
-The homepage includes a lightweight sliding overview with previous/next buttons, direct panel selection, keyboard and swipe controls, and a play/pause button. Automatic slides pause on hover, stop during manual navigation, and start paused when reduced motion is preferred. The other pages work without JavaScript.
+The homepage image carousel includes healthcare, sustainability, distributed AI, and academic profile panels with arrows, direct selection, keyboard/swipe navigation, pause/play, and reduced-motion support. Research visuals are illustrative SVG artwork; the portrait is the supplied original image. Floating contact controls and a back-to-top button appear across all four pages.
 
-Edit the HTML, CSS, and JavaScript files at the repository root and push to `main` to publish through GitHub Pages. No build step or dependencies are required. The supplied profile photo is `assets/profile.png`; local fonts and licenses are in `fonts/`.
-
-The full biography is on `about.html#bio`. All four main pages include a floating contact menu and a back-to-top button. The contact menu uses native HTML details, with optional keyboard and outside-click enhancements in `site.js`. The current bio and research descriptions reflect the ongoing Children’s Mercy Hospital collaboration.
+Edit the root HTML, CSS, and JavaScript files and push to main to publish through GitHub Pages. No build step or runtime dependencies are required. The printable résumé is resume.html. Local fonts and licenses are in fonts/.
