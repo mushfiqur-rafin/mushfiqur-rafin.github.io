@@ -1,19 +1,15 @@
 # Portfolio color palette
 
-Based on the palette image supplied by the owner on December 22, 2026:
+Updated to the three colors requested by the owner:
 
-| Color | Role |
+| Color | Use |
 | --- | --- |
-| `#FFFFFF` | Main text in dark mode, button labels, light-mode background |
-| `#367D8A` | Teal buttons, focus accents, borders, and hover treatments |
-| `#285F6B` | Deeper teal surfaces, borders, and light-mode secondary text |
-| `#133336` | Main dark-mode background and header, portrait details, and light-mode headings |
-| `#010001` | Original reference swatch; replaced by deep teal for the page and header |
+| #7C8B8E | Slate accents, button backgrounds, control outlines |
+| #C9D2D3 | Silver panels, borders, portrait matting, secondary surfaces |
+| #F4F6F6 | Cloud background, header, and primary light surfaces |
 
-Muted text uses pale tints derived from white and teal. The former orange, peach, sage, and lavender accents are removed from the site styling and generated illustrations. Genuine screenshots, the portrait, and the repository evaluation plot retain their original colors.
+Darker slate shades provide readable text and icons. Primary button labels have approximately 5.04:1 contrast against the slate background. The supplied three colors define the surfaces and accents; darker text avoids low-contrast combinations.
 
-White on the primary teal button has a contrast ratio of approximately 4.71:1. Small text on dark backgrounds uses white or pale text rather than the mid-teal swatch. The existing contrast checks include the actual primary button colors in both themes.
+Light mode is now the default. The theme toggle retains a slate-based dark option and honors an existing saved choice. The full-width header, mobile navigation, manual research browsing, and reduced-motion behavior remain in place.
 
-Hover effects, manual research browsing, and optional scroll reveals remain lightweight; reduced-motion preferences are respected. The portrait badge now sits toward the left of the image to avoid the floating contact controls.
-
-The latest header uses a full-width masthead with a fine bottom divider, a typographic name and affiliation, plain navigation links with active underlines, and compact utility controls. The circular initials badge and rounded floating header container are removed. The mobile menu preserves the same navigation and keyboard behavior.
+The design uses restrained corners, fine borders, a straight portrait frame, and clearer project typography. Decorative portrait badges and teal glows are removed. Editorial artwork and diagrams follow the neutral palette. Genuine screenshots, the repository evaluation plot, and the portrait keep their original colors.

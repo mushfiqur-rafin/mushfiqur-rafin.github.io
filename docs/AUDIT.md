@@ -38,3 +38,7 @@ The owner supplied an authentic E-waste Explorer application capture. The projec
 The owner requested a livelier and more charming professional portfolio. The redesign replaces the dense navy dashboard treatment with warm charcoal, sage and peach accents, larger reading text, serif display headings, and a more prominent framed portrait. Homepage sections now vary in composition, including a wide featured project and a short introduction to research and teaching. Gallery illustrations are editorial SVG artwork, clearly labeled; genuine app captures and evaluation plots remain distinct. Technical workflow diagrams remain in project details. Placeholder-style lessons copy is omitted, and project source context is available in an expandable note. Theme, filter, mobile menu, manual research browsing, print, and reduced-motion behavior are preserved.
 
 Source and DOM checks cover all 18 pages. The browser access host remained unavailable, so real-browser layout, cross-browser, print pagination, and Lighthouse checks remain unverified. Representative new illustrations were rendered and visually inspected.
+
+## Slate, silver and cloud palette
+
+The owner selected #7C8B8E, #C9D2D3 and #F4F6F6. These now define the primary design, with darker slate text for contrast. Light mode is the default and stored preferences remain honored. Portrait framing, card corners and buttons are restrained; generated illustrations share the neutral palette while authentic screenshots keep their original colors.
