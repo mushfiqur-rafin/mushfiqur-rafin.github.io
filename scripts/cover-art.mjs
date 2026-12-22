@@ -5,7 +5,7 @@ export function coverArt(project) {
   const id=project.id, medical=project.categories?.includes('healthcare')||id==='research-healthcare';
   const distributed=project.categories?.includes('distributed')||id==='research-distributed';
   const data=project.categories?.includes('data');
-  const [bg,accent,secondary]=medical?['#133336','#ffffff','#367d8a']:distributed?['#133336','#ffffff','#367d8a']:data?['#285f6b','#ffffff','#010001']:['#133336','#ffffff','#367d8a'];
+  const [bg,accent,secondary]=medical?['#133336','#ffffff','#367d8a']:distributed?['#133336','#ffffff','#367d8a']:data?['#285f6b','#ffffff','#133336']:['#133336','#ffffff','#367d8a'];
   const titles={sair:['SAIR','Adaptive inference'], 'pediatric-imaging':['Healthcare AI','Pediatric imaging'], 'research-healthcare':['Healthcare AI','Carefully considered.'], 'research-distributed':['Adaptive AI','Intelligence in motion.'], 'object-tracking':['See. Follow.','Object tracking'], 'sorting-robot':['Vision to action.','Robotic sorting'], 'edge-cloud':['Edge + cloud','Adaptive computing'], 'spam-detection':['Signal from noise.','Message classification'], 'healthcare-analytics':['Patterns in care.','Healthcare analytics'], 'smartphone-assessment':['A closer look.','Smartphone assessment'], 'smartphone-dataset-lab':['Better data.','Smartphone Dataset Lab'], 'smart-image-scraper':['Collect with care.','Smart Image Scraper'], 'mushroom-classification':['Learning patterns.','Mushroom classification'], 'summarization':['Less, with meaning.','Scientific summarization'], 'ewaste-classification':['Value, rediscovered.','E-waste classification']};
   const [title,subtitle]=titles[id]||[project.shortTitle||project.title,'Research & engineering'];
   let illustration;
