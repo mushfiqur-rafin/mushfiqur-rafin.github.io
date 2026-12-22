@@ -1,15 +1,15 @@
-# Portfolio color palette
+# Winter Lakehouse
 
-Updated to the three colors requested by the owner:
+Palette selected by the owner: [Winter Lakehouse reference](https://images.media.io/colors/winter-lakehouse-teal-gray-color-palette.jpg).
 
-| Color | Use |
+| Color | Role |
 | --- | --- |
-| #7C8B8E | Slate accents, button backgrounds, control outlines |
-| #C9D2D3 | Silver panels, borders, portrait matting, secondary surfaces |
-| #F4F6F6 | Cloud background, header, and primary light surfaces |
+| #1C5D63 | Deep teal headings, primary actions, dark-mode background |
+| #4B9AA0 | Cool teal accents, interactive borders, subtle hover glow |
+| #788585 | Slate outlines and illustration details |
+| #D0D7D9 | Soft-gray panels, dividers, and portrait matting |
+| #FFFFFF | Light-mode backgrounds and primary button labels |
 
-Darker slate shades provide readable text and icons. Primary button labels have approximately 5.04:1 contrast against the slate background. The supplied three colors define the surfaces and accents; darker text avoids low-contrast combinations.
+Mood: homey, cool, restful. Light mode remains the default; saved theme choices are honored. Deeper teal shades support dark-mode surfaces, and muted text uses a darker teal-gray for readability.
 
-Light mode is now the default. The theme toggle retains a slate-based dark option and honors an existing saved choice. The full-width header, mobile navigation, manual research browsing, and reduced-motion behavior remain in place.
-
-The design uses restrained corners, fine borders, a straight portrait frame, and clearer project typography. Decorative portrait badges and teal glows are removed. Editorial artwork and diagrams follow the neutral palette. Genuine screenshots, the repository evaluation plot, and the portrait keep their original colors.
+White labels on deep teal have approximately 7.51:1 contrast. Small text uses deep teal rather than the lighter accent colors. The full-width professional header, responsive menu, manual research browsing, and reduced-motion support remain intact. Generated illustrations follow the palette; authentic photos and screenshots keep their original colors.

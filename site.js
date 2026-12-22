@@ -15,7 +15,7 @@
     themeButton?.setAttribute('aria-label', label);
     themeButton?.setAttribute('title', label);
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.content = theme === 'dark' ? '#263438' : '#f4f6f6';
+    if (meta) meta.content = theme === 'dark' ? '#1c5d63' : '#ffffff';
     if (save) { try { localStorage.setItem(themeKey, theme); } catch {} }
     if (announce) themeStatus.textContent = theme === 'dark' ? 'Dark theme enabled.' : 'Light theme enabled.';
   }
