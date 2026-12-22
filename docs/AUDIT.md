@@ -28,3 +28,7 @@ Public repositories or demos for the remaining research projects; approved exper
 ## Owner-directed GitHub update
 
 The owner confirmed there are no publications, so the Publications section, its navigation link, and placeholders were removed. The current smartphone-ai-detector application is distinguished from the earlier ResNet/PhoneWorth implementation. New documented entries cover Smartphone Dataset Lab, Smart Image Scraper Agent, and CSE445 mushroom classification. The actual summarization result plot is included with its repository context. The mushroom notebook fits StandardScaler before its split and does not specify a fixed split seed; its recorded scores are contextualized rather than presented as a controlled benchmark.
+
+## E-waste Explorer imagery update
+
+The owner supplied an authentic E-waste Explorer application capture. The project now includes that untouched screenshot, a separately labeled presentation mockup, and a conceptual component visual for sustainability research. Both generated visuals use built-in ImageGen; exact prompts and provenance are in docs/media/. Optimized WebP variants range from 24,548 to 128,598 bytes. The GitHub Pages hostname and profile link now match the verified renamed account, mushfiqur-rafin.

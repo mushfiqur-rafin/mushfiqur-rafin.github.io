@@ -1,0 +1,14 @@
+{
+  "tool": "Built-in ImageGen",
+  "sourceScreenshot": "Owner-supplied Screenshot 2026-12-22 141908.png",
+  "prompts": [
+    {
+      "key": "ewaste-app-presentation",
+      "prompt": "Use case: compositing. Asset type: professional academic portfolio project cover, landscape 16:10. Input image 1 is the owner's genuine E-waste Explorer application screenshot and the edit target. Create a sophisticated product presentation of this actual desktop app: a large nearly front-facing application window on a quiet charcoal and deep navy studio background, subtle emerald-teal rim lighting and a restrained shadow. The window should occupy about 85% of the image width so the component library and valuation inspector are recognizable; leave tasteful breathing room at edges for responsive website crops. Remove only the Windows operating-system title strip from the presentation. Preserve the application's dark UI, left navigation, component library table, selected tantalum row, record inspector and all existing visible content, values and spelling as faithfully as possible. Do not add, change, improve, or invent prices, performance charts, controls, product capabilities, or numerical claims. No laptop or monitor hardware, no people, no added marketing copy, no stock symbols, no recycling logo, no extra floating panels, no decorative arrows, no watermark. Flat, polished, editorial product art direction rather than a futuristic AI poster. This will be captioned as a presentation mockup alongside the original screenshot."
+    },
+    {
+      "key": "ewaste-critical-materials",
+      "prompt": "Use case: product-mockup. Asset type: wide landscape 16:10 editorial cover for Sustainable AI and Critical Materials research on a dark academic portfolio. Input image 1 is a color and subject reference only: an authentic E-waste Explorer application concerned with electronic components, material content and valuation. Create a professional, photorealistic studio still life showing an open smartphone chassis with its circuit board, a separate second small populated circuit board, a few real capacitors and connectors neatly organized on a matte charcoal laboratory surface. The visual should communicate electronic component identification and the value held in existing devices through precise physical detail. Use restrained emerald teal edge lighting matching the reference UI, soft neutral overhead light, graphite and brushed metal textures, clean negative space, a close editorial product-photography composition that reads well as a small web card. Objects should be plausible, contemporary and neatly laid out, without implying a specific recovery outcome. This is a conceptual project visual, not a real experiment or system output. No text, no numbers, no labels, no logos, no recycling symbols, no holograms, no HUDs, no glowing brains or network globes, no people, no hands, no trash pile, no stock-photo aesthetic, no watermark."
+    }
+  ]
+}

@@ -5,8 +5,9 @@ import {fileURLToPath} from 'node:url';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const profile=JSON.parse(await readFile(path.join(root,'content/profile.json'),'utf8'));
 const projects=JSON.parse(await readFile(path.join(root,'content/projects.json'),'utf8'));
+const media=JSON.parse(await readFile(path.join(root,'content/ewaste-media.json'),'utf8'));
 const pages=['index.html','research.html','projects.html','about.html','resume.html',...projects.map(p=>`work/${p.id}.html`)];
-const files=[...pages,'styles.css','site.js','projects.js','sitemap.xml','robots.txt','fonts/manrope.woff2','favicon.svg','assets/profile-720.webp','assets/profile-360.webp','assets/profile-share.jpg','assets/evidence/summarization-rouge.png',...projects.flatMap(p=>[`assets/diagrams/${p.id}-card.svg`,`assets/diagrams/${p.id}.svg`]),...['healthcare','sustainability','distributed'].map(id=>`assets/diagrams/research-${id}.svg`)];
+const files=[...Object.values(media).flatMap(image=>[image.src,...(image.cardSrc?[image.cardSrc]:[])]),...pages,'styles.css','site.js','projects.js','sitemap.xml','robots.txt','fonts/manrope.woff2','favicon.svg','assets/profile-720.webp','assets/profile-360.webp','assets/profile-share.jpg','assets/evidence/summarization-rouge.png',...projects.flatMap(p=>[`assets/diagrams/${p.id}-card.svg`,`assets/diagrams/${p.id}.svg`]),...['healthcare','sustainability','distributed'].map(id=>`assets/diagrams/research-${id}.svg`)];
 let checked=0;
 for(let offset=0;offset<files.length;offset+=6){
  await Promise.all(files.slice(offset,offset+6).map(async file=>{

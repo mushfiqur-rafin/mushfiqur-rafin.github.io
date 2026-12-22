@@ -1,6 +1,6 @@
 # Mushfiqur Rahman Rafin — Academic AI Portfolio
 
-Live: https://rafin3007.github.io/
+Live: https://mushfiqur-rafin.github.io/
 
 Plain HTML, CSS, and JavaScript, hosted on GitHub Pages. No frontend framework or runtime dependencies.
 

@@ -41,8 +41,8 @@
   },
   {
     "id": "ewaste-classification",
-    "title": "AI-Based E-Waste Classification",
-    "shortTitle": "E-waste recognition & classification",
+    "title": "AI-Based E-Waste Classification & Component Valuation",
+    "shortTitle": "E-waste classification & component valuation",
     "categories": [
       "sustainability",
       "vision",
@@ -50,12 +50,13 @@
     ],
     "status": "Ongoing research",
     "featured": true,
-    "summary": "Computer vision and adaptive AI for electronic-waste identification, classification, and resource-aware processing within UMKC’s Critical Materials Crossroads initiative.",
+    "summary": "Computer vision for e-waste recognition, paired with E-waste Explorer for component, material, and valuation references within UMKC’s Critical Materials Crossroads research.",
     "problem": "Electronic waste contains varied devices, materials, and visible conditions. Reliable identification and efficient processing are important steps toward intelligent sorting and potential critical materials recovery.",
     "approach": [
       "Use computer vision and deep learning, including ResNet, EfficientNet, and YOLO, for recognition and classification.",
       "Combine visual understanding with intelligent resource management and adaptive inference.",
-      "Connect device recognition with downstream reuse, repair, recycling, and recovery decisions."
+      "Connect device recognition with downstream reuse, repair, recycling, and recovery decisions.",
+      "Connect device recognition with component and valuation references. The supplied E-waste Explorer capture shows a component library with linked reference-price records, alongside views for part prices, scrap rates, metal snapshots, material content, and board values."
     ],
     "flow": [
       "Device image",
@@ -71,7 +72,7 @@
       "YOLO",
       "Distributed AI"
     ],
-    "dataset": "A public CMC research dataset or experimental protocol has not been supplied. Related smartphone implementations are documented separately: the earlier ResNet demonstration repository contains 1,750 image files across five classes, while the newer application loads a configurable classifier checkpoint. Those implementations are not presented as a validated CMC research benchmark.",
+    "dataset": "A public CMC research dataset or experimental protocol has not been supplied. Related smartphone implementations are documented separately: the earlier ResNet demonstration repository contains 1,750 image files across five classes, while the newer application loads a configurable classifier checkpoint. Those implementations are not presented as a validated CMC research benchmark. The supplied E-waste Explorer capture shows a local SQLite reference dataset. Component counts and prices in the screenshot belong to that captured dataset.",
     "evaluation": "The work is ongoing. No verified CMC classification, material-recovery, or processing-performance results have been supplied.",
     "considerations": [
       "Handling device and material variation without overstating generalization.",
@@ -91,7 +92,7 @@
         "url": "https://github.com/rafin3007/smartphone-ewaste-detector"
       }
     ],
-    "evidence": "Owner-provided CMC research description; related public repository README."
+    "evidence": "Owner-provided CMC research description and E-waste Explorer application screenshot; related public smartphone implementations."
   },
   {
     "id": "pediatric-imaging",
