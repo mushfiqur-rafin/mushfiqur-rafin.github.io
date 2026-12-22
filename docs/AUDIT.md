@@ -32,3 +32,9 @@ The owner confirmed there are no publications, so the Publications section, its 
 ## E-waste Explorer imagery update
 
 The owner supplied an authentic E-waste Explorer application capture. The project now includes that untouched screenshot, a separately labeled presentation mockup, and a conceptual component visual for sustainability research. Both generated visuals use built-in ImageGen; exact prompts and provenance are in docs/media/. Optimized WebP variants range from 24,548 to 128,598 bytes. The GitHub Pages hostname and profile link now match the verified renamed account, mushfiqur-rafin.
+
+## Personal editorial redesign
+
+The owner requested a livelier and more charming professional portfolio. The redesign replaces the dense navy dashboard treatment with warm charcoal, sage and peach accents, larger reading text, serif display headings, and a more prominent framed portrait. Homepage sections now vary in composition, including a wide featured project and a short introduction to research and teaching. Gallery illustrations are editorial SVG artwork, clearly labeled; genuine app captures and evaluation plots remain distinct. Technical workflow diagrams remain in project details. Placeholder-style lessons copy is omitted, and project source context is available in an expandable note. Theme, filter, mobile menu, manual research browsing, print, and reduced-motion behavior are preserved.
+
+Source and DOM checks cover all 18 pages. The browser access host remained unavailable, so real-browser layout, cross-browser, print pagination, and Lighthouse checks remain unverified. Representative new illustrations were rendered and visually inspected.

@@ -9,6 +9,7 @@ Plain HTML, CSS, and JavaScript, hosted on GitHub Pages. No frontend framework o
 - Profile and confirmed academic dates: content/profile.json
 - Project descriptions, technologies, results, and verified links: content/projects.json
 - Shared head, navigation, footer, cards, and diagrams: scripts/templates.mjs
+- Editorial project illustrations: scripts/cover-art.mjs
 - Page generation: scripts/build.mjs
 - Styling and themes: styles.css
 - Themes, mobile navigation, contact controls, and manual research browsing: site.js
