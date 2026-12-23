@@ -17,5 +17,16 @@
     "label": "Implementation architecture",
     "alt": "SAIR system: NGINX gateway, FastAPI coordinator with features, cache lookup, complexity estimation and worker scoring; MobileNetV2, ResNet50 and EfficientNet-B4 workers; Redis cache, MongoDB logs and health monitoring",
     "caption": "Implementation architecture from the supplied SAIR source. Cache hits can reuse predictions without worker inference. The diagram describes components and routing inputs; it does not depict measured performance."
+  },
+  "researchCover": {
+    "src": "assets/projects/sair/distributed-adaptive-ai-cover.svg",
+    "cardSrc": "assets/projects/sair/distributed-adaptive-ai-card.svg",
+    "width": 1200,
+    "height": 760,
+    "cardWidth": 600,
+    "cardHeight": 380,
+    "label": "SAIR architecture visualization",
+    "alt": "Distributed and Adaptive AI: image complexity and client preference guide SAIR routing across lightweight, balanced, and high-accuracy worker tiers",
+    "caption": "Distributed and adaptive inference illustrated through the supplied SAIR implementation."
   }
 }

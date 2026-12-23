@@ -7,13 +7,13 @@ const imageIcon=(x,y)=>`${rect(x,y,78,58,colors.gray,'none',10)}${path(`M${x+12}
 const serverIcon=(x,y,color=colors.deep)=>`${path(`M${x} ${y}h24v12h-24zM${x} ${y+20}h24v12h-24z`,color,2)}<circle cx="${x+6}" cy="${y+6}" r="1.8" fill="${color}"/><circle cx="${x+6}" cy="${y+26}" r="1.8" fill="${color}"/>`;
 const svgStart=(width,height,title,description)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="sair-title sair-desc"><title id="sair-title">${escape(title)}</title><desc id="sair-desc">${escape(description)}</desc><defs><filter id="paper-shadow" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="9" stdDeviation="14" flood-color="${colors.deep}" flood-opacity=".08"/></filter></defs>`;
 
-export function sairCoverSvg(compact=false){
+export function sairCoverSvg(compact=false,research=false){
   const {deep,teal,slate,gray,white}=colors;
   const workers=[{y:266,title:'Lightweight',model:'MobileNetV2'},{y:402,title:'Balanced',model:'ResNet50'},{y:538,title:'High-accuracy',model:'EfficientNet-B4'}];
-  return `${svgStart(1200,760,'SAIR — Smart Adaptive Inference Routing','An image enters a complexity-aware adaptive router, which selects a lightweight, balanced, or high-accuracy model worker using worker state and client preferences.')}<rect width="1200" height="760" fill="${white}"/><circle cx="601" cy="424" r="237" fill="${teal}" opacity=".055"/><circle cx="601" cy="424" r="203" fill="none" stroke="${gray}" stroke-width="1"/>
-  <rect x="56" y="46" width="168" height="31" rx="15.5" fill="${gray}" fill-opacity=".55"/>${text(74,67,'Distributed AI',16)}
-  ${text(55,177,'SAIR',104,deep,'font-family="Georgia,serif" font-weight="400" letter-spacing="-5"')}
-  ${text(59,220,'Smart Adaptive Inference Routing',27)}
+  const heading=research?`${text(56,151,'Distributed &',57,deep,'font-family="Georgia,serif"')}${text(56,215,'Adaptive AI',57,deep,'font-family="Georgia,serif"')}`:`${text(55,177,'SAIR',104,deep,'font-family="Georgia,serif" font-weight="400" letter-spacing="-5"')}${text(59,220,'Smart Adaptive Inference Routing',27)}`;
+  return `${svgStart(1200,760,research?'Distributed & Adaptive AI — SAIR':'SAIR — Smart Adaptive Inference Routing','An image enters a complexity-aware adaptive router, which selects a lightweight, balanced, or high-accuracy model worker using worker state and client preferences.')}<rect width="1200" height="760" fill="${white}"/><circle cx="601" cy="424" r="237" fill="${teal}" opacity=".055"/><circle cx="601" cy="424" r="203" fill="none" stroke="${gray}" stroke-width="1"/>
+  <rect x="56" y="46" width="168" height="31" rx="15.5" fill="${gray}" fill-opacity=".55"/>${text(74,67,research?'SAIR prototype':'Distributed AI',16)}
+  ${heading}
   ${path('M298 433H435',teal,4)}${path('M725 431C797 431 792 323 860 323',teal,3)}${path('M725 445H860',deep,4)}${path('M725 459C797 459 792 595 860 595',teal,3)}
   <circle cx="361" cy="433" r="6" fill="${deep}"/><circle cx="797" cy="445" r="6" fill="${deep}"/>
   <g filter="url(#paper-shadow)">${rect(57,341,241,184,white,gray,22)}</g>${imageIcon(139,366)}${text(92,464,'Image input',29)}${text(93,496,'Size · edges · texture',17,deep)}

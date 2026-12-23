@@ -9,3 +9,5 @@ The three worker tiers use MobileNetV2, ResNet50, and EfficientNet-B4. Redis pro
 The cover and architecture diagram are authored as editable SVG in scripts/sair-visuals.mjs. Their metadata is in content/sair-media.json. They use #1C5D63, #4B9AA0, #788585, #D0D7D9 and #FFFFFF. They are architecture visualizations rather than application screenshots.
 
 The archive was inspected without executing the project. README example responses and its model latency/accuracy table are not used as measured experimental results. No raw archive, credentials, model files or image dataset are published with the website.
+
+The Distributed & Adaptive AI research section has a dedicated cover variant and source-aligned copy. It describes SAIR’s complexity-aware worker selection, caching and telemetry, with related edge–cloud work identified separately. The homepage research card and Research page use the new research covers.
