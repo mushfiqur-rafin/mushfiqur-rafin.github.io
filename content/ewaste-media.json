@@ -28,5 +28,16 @@
     "label": "Original application screenshot",
     "alt": "Original E-waste Explorer application showing the component library, reference-price table, and selected tantalum component record",
     "caption": "Owner-supplied E-waste Explorer capture. The component library links component families to reference-price records; the sidebar also shows part prices, scrap rates, metal snapshots, material content, board values and dataset exploration. Displayed values belong to the captured dataset."
+  },
+  "components": {
+    "src": "assets/projects/ewaste/critical-materials-concept.webp",
+    "cardSrc": "assets/projects/ewaste/critical-materials-concept-card.webp",
+    "width": 1440,
+    "height": 901,
+    "cardWidth": 800,
+    "cardHeight": 500,
+    "label": "Inside electronic devices",
+    "alt": "Open smartphone beside a separate circuit board, capacitors, and connectors on a dark work surface",
+    "caption": "Conceptual component visual showing smartphone internals and electronic parts, including circuit boards, capacitors, and connectors."
   }
 }

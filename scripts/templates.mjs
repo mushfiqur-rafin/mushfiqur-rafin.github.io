@@ -13,7 +13,7 @@ export function navItems(prefix=''){
  return [['home','index.html','Home'],['research','research.html','Research'],['projects','projects.html','Projects'],['about','about.html','About'],['resume','resume.html','Résumé'],['contact','about.html#contact','Contact']].map(([key,href,label])=>({key,href:prefix+href,label}));
 }
 export function page({profile,key,title,description,body,file,depth=0,extraHead='',script='',schema=null}){
- const prefix='../'.repeat(depth),version='20261222-sair-visual-v1';
+ const prefix='../'.repeat(depth),version='20261222-component-image-v1';
  const canonical=profile.url+(file==='index.html'?'':file);
  const nav=navItems(prefix);
  const person={'@type':'Person','@id':profile.url+'#person',name:profile.name,url:profile.url,image:profile.url+'assets/profile-share.jpg',email:profile.email,jobTitle:'Ph.D. Researcher',affiliation:{'@type':'CollegeOrUniversity',name:'University of Missouri–Kansas City'},alumniOf:{'@type':'CollegeOrUniversity',name:'North South University'},sameAs:[profile.github,profile.linkedin],knowsAbout:['Artificial Intelligence','Healthcare AI','Computer Vision','Sustainable Computing','Distributed Systems','Generative AI']};

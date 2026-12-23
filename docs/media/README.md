@@ -9,3 +9,5 @@ Their full-size and card variants are defined in content/ewaste-media.json and g
 The owner-supplied app-screenshot.png remains the authentic E-waste Explorer capture shown in the project details. It documents component families, part-price records, scrap rates, metal snapshots, material content, and board-value reference views.
 
 Earlier ImageGen app-presentation.webp and critical-materials-concept.webp files are retained as previous artwork, along with their card variants. Their original prompts remain in [ewaste-image-prompts.json](ewaste-image-prompts.json). They are no longer the active covers.
+
+The open-smartphone component image, critical-materials-concept.webp, is displayed as a supporting conceptual visual in the Sustainability research section and the e-waste project’s problem statement. Its metadata is the components record in content/ewaste-media.json. The new SVG workflow covers remain the primary covers.
