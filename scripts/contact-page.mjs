@@ -17,7 +17,7 @@ export function contactBody(profile){
   </section>
   <div class="contact-form-card" data-contact-card>
    <h2>Send a message</h2><p class="form-intro">Tell me a little about yourself and what you have in mind.</p>
-   <form id="contact-form" action="https://formsubmit.co/${e(profile.email)}" method="POST" accept-charset="UTF-8" aria-describedby="contact-privacy">
+   <form id="contact-form" action="https://formsubmit.co/${e(profile.messageEmail)}" method="POST" accept-charset="UTF-8" aria-describedby="contact-privacy">
     <input type="hidden" name="_subject" value="New portfolio message">
     <input type="hidden" name="_template" value="table">
     <input type="hidden" name="_next" value="${e(profile.url)}contact.html?submitted=1#message-status">

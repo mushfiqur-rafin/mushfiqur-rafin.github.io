@@ -37,7 +37,8 @@ test('Contact section has an active navigation indicator on direct hash links',(
 
 test('Contact form has a native POST fallback, labeled required fields, and a reply address',()=>{
  const dom=new JSDOM(read('contact.html'),{url:'https://portfolio.example/contact.html'}),d=dom.window.document,form=d.querySelector('#contact-form');
- assert.equal(form.method,'post');assert.equal(form.action,'https://formsubmit.co/mrafin@umkc.edu');
+ assert.equal(form.method,'post');assert.equal(form.action,'https://formsubmit.co/rafin0830@gmail.com');
+ assert.equal(d.querySelector('.contact-direct>a').getAttribute('href'),'mailto:mrafin@umkc.edu');assert.ok(!d.body.textContent.includes('rafin0830@gmail.com'));
  assert.equal(form.elements.namedItem('email').type,'email');
  for(const name of ['name','email','subject','message']){const field=form.elements.namedItem(name);assert.ok(field.required);assert.ok(d.querySelector('label[for="'+field.id+'"]'));}
  assert.equal(form.elements.namedItem('contact_details').required,false);assert.equal(form.elements.namedItem('_captcha'),null);

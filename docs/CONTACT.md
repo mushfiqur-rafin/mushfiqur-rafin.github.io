@@ -2,7 +2,7 @@
 
 Public page: https://mushfiqur-rafin.github.io/contact.html
 
-The page accepts a visitor's name, reply email, subject, message, and optional additional contact information. Messages are addressed to the existing portfolio inbox, **mrafin@umkc.edu**.
+The page accepts a visitor's name, reply email, subject, message, and optional additional contact information. Form submissions are addressed to **rafin0830@gmail.com**, configured separately as `messageEmail` in `content/profile.json`. The displayed professional email and direct email links continue to use **mrafin@umkc.edu**. The Gmail address is used only for form delivery.
 
 ## Delivery and activation
 
@@ -11,7 +11,7 @@ GitHub Pages serves static files. The form uses a native HTTPS POST to [FormSubm
 FormSubmit requires inbox verification on first use:
 
 1. Open the published Contact page and submit a short activation/test message using an email address you control.
-2. Check **mrafin@umkc.edu**, including its spam or quarantine folder, for FormSubmit's activation email.
+2. Check **rafin0830@gmail.com**, including its spam folder, for FormSubmit's activation email. This recipient needs its own activation even if the previous recipient was activated.
 3. Follow the activation link in that email.
 4. Submit another test message and verify it arrives with the visitor's details. Reply to confirm the reply address works.
 
