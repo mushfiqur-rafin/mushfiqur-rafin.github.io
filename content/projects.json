@@ -152,7 +152,7 @@
       "generative"
     ],
     "status": "Public implementation",
-    "featured": true,
+    "featured": false,
     "summary": "A scientific summarization implementation comparing FLAN-T5-small fine-tuning and LoRA adaptation, with public evaluation artifacts and documented limitations.",
     "problem": "Scientific summaries need to remain grounded in their source. Efficient adaptation and careful evaluation are important when investigating summary quality and faithfulness.",
     "approach": [
@@ -349,7 +349,7 @@
       "vision"
     ],
     "status": "Engineering project",
-    "featured": false,
+    "featured": true,
     "summary": "Pedestrian detection and multi-object tracking using Faster R-CNN for detections and DeepSORT for frame-to-frame association, illustrated with supplied output clips.",
     "problem": "Video understanding requires both finding people in individual frames and associating detections over time.",
     "approach": [
