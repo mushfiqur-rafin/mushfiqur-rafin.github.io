@@ -83,6 +83,54 @@
   });
   document.querySelectorAll('[data-print]').forEach(button => button.addEventListener('click', () => window.print()));
 
+  const contactForm = document.querySelector('#contact-form');
+  if (contactForm) {
+    const fields = contactForm.elements;
+    const name = fields.namedItem('name');
+    const subject = fields.namedItem('subject');
+    const emailSubject = fields.namedItem('_subject');
+    const submit = contactForm.querySelector('[type="submit"]');
+    const submitLabel = contactForm.querySelector('[data-submit-label]');
+    const cleanLine = value => value.replace(/[\u0000-\u001f\u007f]/g, ' ').trim();
+    const parameters = new URLSearchParams(location.search);
+    const projectSubject = parameters.get('subject');
+    if (projectSubject) subject.value = cleanLine(projectSubject).slice(0, subject.maxLength);
+    function updateSubject() {
+      const topic = cleanLine(subject.value) || 'New message';
+      const sender = cleanLine(name.value);
+      emailSubject.value = `Portfolio: ${topic}${sender ? ' — ' + sender : ''}`;
+    }
+    contactForm.addEventListener('input', event => {
+      if (typeof event.target.setCustomValidity === 'function') event.target.setCustomValidity('');
+      updateSubject();
+    });
+    contactForm.addEventListener('submit', event => {
+      if (event.defaultPrevented) return;
+      [name, subject, fields.namedItem('message')].forEach(field => {
+        field.setCustomValidity(field.value.trim() ? '' : 'Please complete this field.');
+      });
+      if (!contactForm.checkValidity()) {
+        event.preventDefault();
+        contactForm.reportValidity();
+        return;
+      }
+      updateSubject();
+      submit.disabled = true;
+      submitLabel.textContent = 'Continuing…';
+    });
+    window.addEventListener('pageshow', () => {
+      submit.disabled = false;
+      submitLabel.textContent = 'Send message';
+    });
+    updateSubject();
+    if (parameters.get('submitted') === '1') {
+      document.querySelector('[data-contact-card]').hidden = true;
+      const status = document.querySelector('#message-status');
+      status.hidden = false;
+      status.focus({preventScroll: true});
+    }
+  }
+
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   document.querySelectorAll('[data-gallery]').forEach(gallery => {
     const viewport = gallery.querySelector('.research-viewport');

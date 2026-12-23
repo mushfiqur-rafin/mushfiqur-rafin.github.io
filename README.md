@@ -17,6 +17,6 @@ Plain HTML, CSS, and JavaScript, hosted on GitHub Pages. No frontend framework o
 
 Run npm run build after content/template changes, then commit generated pages and assets and push main. GitHub Pages publishes the checked-in static output. Run npm run check for dependency-free source and route checks.
 
-The four core sections are Home, Research, Projects, and About. Résumé has its own print-friendly page; Contact links to the About page contact section. 13 project details are in work/.
+The four core sections are Home, Research, Projects, and About. Résumé has its own print-friendly page; Contact has a dedicated message form using FormSubmit. 13 project details are in work/.
 
-See docs/AUDIT.md for the audit and evidence limits, and docs/QA.md for tests and remaining manual checks. No patient data, private datasets, fabricated publications, invented results, or phone number are included.
+See docs/AUDIT.md for the audit and evidence limits, docs/QA.md for tests and remaining manual checks, and docs/CONTACT.md for contact-form delivery and activation. No patient data, private datasets, fabricated publications, invented results, or phone number are included.

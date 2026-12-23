@@ -34,6 +34,41 @@ test('Mobile navigation opens, focuses a link, closes with Escape, and restores 
 test('Contact section has an active navigation indicator on direct hash links',()=>{
  const s=setup('about.html',{url:'https://portfolio.example/about.html#contact'});const nav=s.d.querySelector('#primary-nav');assert.equal(nav.querySelector('[aria-current]').dataset.nav,'contact');assert.equal(nav.querySelector('[aria-current]').getAttribute('aria-current'),'location');s.dom.window.close();
 });
+
+test('Contact form has a native POST fallback, labeled required fields, and a reply address',()=>{
+ const dom=new JSDOM(read('contact.html'),{url:'https://portfolio.example/contact.html'}),d=dom.window.document,form=d.querySelector('#contact-form');
+ assert.equal(form.method,'post');assert.equal(form.action,'https://formsubmit.co/mrafin@umkc.edu');
+ assert.equal(form.elements.namedItem('email').type,'email');
+ for(const name of ['name','email','subject','message']){const field=form.elements.namedItem(name);assert.ok(field.required);assert.ok(d.querySelector('label[for="'+field.id+'"]'));}
+ assert.equal(form.elements.namedItem('contact_details').required,false);assert.equal(form.elements.namedItem('_captcha'),null);
+ assert.equal(form.elements.namedItem('_next').value,'https://mushfiqur-rafin.github.io/contact.html?submitted=1#message-status');
+ assert.equal(d.querySelector('#message-status').hidden,true);assert.equal(d.querySelector('[data-contact-card]').hidden,false);
+ assert.equal(d.querySelector('#primary-nav [aria-current]').dataset.nav,'contact');dom.window.close();
+});
+
+test('Contact validation blocks invalid submissions; valid payload includes sender, subject, contact details, and message',()=>{
+ const s=setup('contact.html'),form=s.d.querySelector('#contact-form'),set=(name,value)=>{const field=form.elements.namedItem(name);field.value=value;field.dispatchEvent(new s.w.Event('input',{bubbles:true}));};
+ set('name','   ');set('email','visitor@example.com');set('subject','Research collaboration');set('message','I would like to discuss a research idea.');
+ let submission=new s.w.Event('submit',{bubbles:true,cancelable:true});form.dispatchEvent(submission);assert.equal(submission.defaultPrevented,true);assert.equal(form.querySelector('[type=submit]').disabled,false);
+ set('name','Alex Researcher');set('email','invalid');submission=new s.w.Event('submit',{bubbles:true,cancelable:true});form.dispatchEvent(submission);assert.equal(submission.defaultPrevented,true);
+ set('email','visitor@example.com');set('contact_details','https://www.linkedin.com/in/example');
+ submission=new s.w.Event('submit',{bubbles:true,cancelable:true});form.dispatchEvent(submission);assert.equal(submission.defaultPrevented,false);
+ const payload=new s.w.FormData(form);assert.equal(payload.get('_subject'),'Portfolio: Research collaboration — Alex Researcher');assert.equal(payload.get('name'),'Alex Researcher');assert.equal(payload.get('email'),'visitor@example.com');assert.equal(payload.get('subject'),'Research collaboration');assert.equal(payload.get('contact_details'),'https://www.linkedin.com/in/example');assert.equal(payload.get('message'),'I would like to discuss a research idea.');
+ assert.equal(form.querySelector('[type=submit]').disabled,true);s.w.dispatchEvent(new s.w.Event('pageshow'));assert.equal(form.querySelector('[type=submit]').disabled,false);assert.equal(form.querySelector('[data-submit-label]').textContent,'Send message');assert.deepEqual(s.failures,[]);s.dom.window.close();
+});
+
+test('Project discussion prefills a safe, bounded subject and the return page acknowledges submission',()=>{
+ const topic='Research inquiry: Faster R-CNN + DeepSORT Object Tracking',s=setup('contact.html',{url:'https://portfolio.example/contact.html?subject='+encodeURIComponent(topic)});
+ assert.equal(s.d.querySelector('#contact-subject').value,topic);assert.equal(s.d.querySelector('#message-status').hidden,true);assert.deepEqual(s.failures,[]);s.dom.window.close();
+ const unsafe='<img src=x onerror=alert(1)>\r\n'+('long '.repeat(100)),bounded=setup('contact.html',{url:'https://portfolio.example/contact.html?subject='+encodeURIComponent(unsafe)});
+ assert.equal(bounded.d.querySelector('#contact-subject').value.length,160);assert.ok(!/[\r\n]/.test(bounded.d.querySelector('#contact-subject').value));assert.equal(bounded.d.querySelector('img[onerror]'),null);assert.deepEqual(bounded.failures,[]);bounded.dom.window.close();
+ const returned=setup('contact.html',{url:'https://portfolio.example/contact.html?submitted=1#message-status'});assert.equal(returned.d.querySelector('#message-status').hidden,false);assert.equal(returned.d.querySelector('[data-contact-card]').hidden,true);assert.equal(returned.d.activeElement.id,'message-status');assert.deepEqual(returned.failures,[]);returned.dom.window.close();
+});
+
+test('Shared Contact and Email links lead to the message page from primary and nested pages',()=>{
+ for(const file of ['index.html','about.html','work/object-tracking.html']){const dom=new JSDOM(read(file),{url:'https://portfolio.example/'+file}),d=dom.window.document;for(const selector of ['[data-nav=contact]','.footer-socials a:last-child','.floating-links a:first-child','.footer-contact>a:first-of-type'])assert.equal(new URL(d.querySelector(selector).href).pathname,'/contact.html');dom.window.close();}
+ const d=new JSDOM(read('work/object-tracking.html'),{url:'https://portfolio.example/work/object-tracking.html'}).window.document;const link=new URL(d.querySelector('.project-heading-actions a[href*="contact.html"]').href);assert.equal(link.pathname,'/contact.html');assert.equal(link.searchParams.get('subject'),'Research inquiry: Faster R-CNN + DeepSORT Object Tracking');
+});
 test('Floating contact menu is native, closes on outside click and Escape, and keeps focus',()=>{
  const s=setup();const details=s.d.querySelector('.contact-popover'),summary=details.querySelector('summary');summary.click();assert.equal(details.open,true);s.d.dispatchEvent(new s.w.KeyboardEvent('keydown',{key:'Escape',bubbles:true}));assert.equal(details.open,false);assert.equal(s.d.activeElement,summary);summary.click();s.d.querySelector('h1').click();assert.equal(details.open,false);summary.click();const mail=details.querySelector('a');mail.addEventListener('click',e=>e.preventDefault());mail.click();assert.equal(details.open,false);assert.equal(s.d.activeElement,summary);assert.deepEqual(s.failures,[]);s.dom.window.close();
 });
@@ -50,7 +85,7 @@ test('Direct project filter links restore their state; invalid categories fail s
  const s=setup('projects.html',{url:'https://portfolio.example/projects.html?filter=healthcare&q=dose'});assert.equal(s.d.querySelector('[data-filter="healthcare"]').getAttribute('aria-pressed'),'true');assert.equal(s.d.querySelector('[data-results-count]').textContent,'1 project');s.dom.window.close();const invalid=setup('projects.html',{url:'https://portfolio.example/projects.html?filter=unlisted'});assert.equal(invalid.d.querySelectorAll('[data-project]:not([hidden])').length,13);invalid.dom.window.close();
 });
 test('All detail pages contain nine technical sections, complete metadata, and no empty fake links',()=>{
- for(const p of projectData){const dom=new JSDOM(read('work/'+p.id+'.html'));const d=dom.window.document;assert.equal(d.querySelectorAll('.project-detail-content>section').length,9);assert.equal(d.querySelector('h1').textContent,p.title);assert.ok(d.querySelector('script[type="application/ld+json"]'));for(const a of d.querySelectorAll('a'))assert.ok(a.getAttribute('href')&&a.getAttribute('href')!=='#');if(!p.repository)assert.ok(d.querySelector('#links a[href^="mailto:"]'));dom.window.close();}
+ for(const p of projectData){const dom=new JSDOM(read('work/'+p.id+'.html'));const d=dom.window.document;assert.equal(d.querySelectorAll('.project-detail-content>section').length,9);assert.equal(d.querySelector('h1').textContent,p.title);assert.ok(d.querySelector('script[type="application/ld+json"]'));for(const a of d.querySelectorAll('a'))assert.ok(a.getAttribute('href')&&a.getAttribute('href')!=='#');if(!p.repository)assert.ok(d.querySelector('#links a[href^="../contact.html?subject="]'));dom.window.close();}
 });
 test('Résumé print control invokes the browser print action and uses the confirmed Ph.D. date',()=>{
  const s=setup('resume.html');let printed=0;s.w.print=()=>printed++;s.d.querySelector('[data-print]').click();assert.equal(printed,1);assert.ok(s.d.querySelector('.resume-sheet').textContent.includes('August 2025'));assert.ok(s.d.querySelector('.resume-sheet').textContent.includes('Critical Materials Crossroads'));assert.ok(s.d.querySelector('.resume-sheet').textContent.includes('Children’s Mercy'));s.dom.window.close();

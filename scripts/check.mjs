@@ -5,7 +5,7 @@ import {fileURLToPath} from 'node:url';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const profile=JSON.parse(await readFile(path.join(root,'content/profile.json'),'utf8'));
 const projects=JSON.parse(await readFile(path.join(root,'content/projects.json'),'utf8'));
-const main=['index.html','research.html','projects.html','about.html','resume.html'];
+const main=['index.html','research.html','projects.html','about.html','resume.html','contact.html'];
 const files=[...main,...projects.map(p=>`work/${p.id}.html`)];
 const texts=new Map(await Promise.all(files.map(async file=>[file,await readFile(path.join(root,file),'utf8')])));
 const titles=new Set(),descriptions=new Set();

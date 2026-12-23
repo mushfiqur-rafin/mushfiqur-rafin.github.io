@@ -2,12 +2,14 @@
 
 ## Automated checks completed
 
-- [x] Dependency-free source validation across 18 HTML pages: local files, anchors, unique IDs, one H1, unique titles/descriptions, social metadata, and structured profile data.
+- [x] Dependency-free source validation across 19 HTML pages: local files, anchors, unique IDs, one H1, unique titles/descriptions, social metadata, and structured profile data.
 - [x] All thirteen detailed projects contain the nine requested technical sections.
 - [x] Main navigation has Home, Research, Projects, About, Résumé, and Contact, with appropriate active indicators and valid relative links on detail pages.
 - [x] Confirmed August 2025 Ph.D. start date appears consistently in About and the résumé.
 - [x] No phone number, patient-level data, invented publication records, or invented performance measurements are included.
-- [x] Thirteen DOM interaction tests pass: themes and storage fallback, mobile-menu focus and Escape, contact navigation, floating controls, manual research browsing, filters, search, URL state, detail views, print invocation, and nonanimated fallbacks.
+- [x] Seventeen DOM interaction tests pass: themes and storage fallback, mobile-menu focus and Escape, contact navigation and form validation/payload/prefill/confirmation, floating controls, manual research browsing, filters, search, URL state, detail views, print invocation, and nonanimated fallbacks.
+- [x] Contact and Email controls lead to the dedicated message page, including links from nested project pages. Form tests do not send real submissions.
+- [ ] Activate FormSubmit in the owner inbox and verify a real message and reply. See [CONTACT.md](CONTACT.md).
 - [x] CSS parses; key body, muted, secondary, accent, and button color pairs pass a 4.5:1 contrast threshold in both themes. This is not a claim of a complete WCAG conformance audit.
 - [x] All image elements specify dimensions and alt attributes. Noncritical images lazy-load, and the portrait uses responsive WebP files with high fetch priority.
 - [x] Portrait files are 43,038 bytes at 720px and 12,574 bytes at 360px. The supplied original remains unchanged.
