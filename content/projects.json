@@ -350,7 +350,7 @@
     ],
     "status": "Engineering project",
     "featured": false,
-    "summary": "Real-time pedestrian detection and multi-object tracking using Faster R-CNN for detections and DeepSORT for association across frames.",
+    "summary": "Pedestrian detection and multi-object tracking using Faster R-CNN for detections and DeepSORT for frame-to-frame association, illustrated with supplied output clips.",
     "problem": "Video understanding requires both finding people in individual frames and associating detections over time.",
     "approach": [
       "Detect pedestrians in video frames with Faster R-CNN.",
@@ -369,8 +369,8 @@
       "Object detection",
       "Multi-object tracking"
     ],
-    "dataset": "The supplied materials do not identify a public video dataset, camera setup, or tracking benchmark.",
-    "evaluation": "No measured frames-per-second, detection accuracy, or tracking metrics have been supplied.",
+    "dataset": "Three owner-supplied tracking-output clips provide the example scenes shown here. One clip is labeled MOT16 in its filename; an exact benchmark sequence, training setup, and evaluation protocol are not specified in the supplied material.",
+    "evaluation": "The supplied videos provide qualitative examples with detection boxes and tracking-ID overlays. The frames shown here come from those clips; quantitative detection/tracking metrics and inference timing are not reported in this overview.",
     "considerations": [
       "Associating detections consistently across successive frames.",
       "Separating detection performance from tracking performance in evaluation."
@@ -379,7 +379,7 @@
     "repository": null,
     "demo": null,
     "sources": [],
-    "evidence": "Owner-provided résumé."
+    "evidence": "Owner-provided résumé and three tracking-output videos, illustrated with extracted frames at 00:10."
   },
   {
     "id": "edge-cloud",

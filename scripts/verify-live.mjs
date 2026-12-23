@@ -10,6 +10,8 @@ const pages=['index.html','research.html','projects.html','about.html','resume.h
 const files=[...projects.map(project=>`assets/covers/${project.id}.svg`),...['healthcare','sustainability','distributed'].map(id=>`assets/covers/research-${id}.svg`),...Object.values(media).flatMap(image=>[image.src,...(image.cardSrc?[image.cardSrc]:[])]),...pages,'styles.css','site.js','projects.js','sitemap.xml','robots.txt','fonts/manrope.woff2','favicon.svg','assets/profile-720.webp','assets/profile-360.webp','assets/profile-share.jpg','assets/evidence/summarization-rouge.png',...projects.flatMap(p=>[`assets/diagrams/${p.id}-card.svg`,`assets/diagrams/${p.id}.svg`]),...['healthcare','sustainability','distributed'].map(id=>`assets/diagrams/research-${id}.svg`)];
 const sairMedia=JSON.parse(await readFile(path.join(root,'content/sair-media.json'),'utf8'));
 files.push(...Object.values(sairMedia).flatMap(image=>[image.src,...(image.cardSrc?[image.cardSrc]:[])]));
+const trackingMedia=JSON.parse(await readFile(path.join(root,'content/tracking-media.json'),'utf8'));
+files.push(...Object.values(trackingMedia).flatMap(image=>[image.src,...(image.cardSrc?[image.cardSrc]:[])]));
 let checked=0;
 for(let offset=0;offset<files.length;offset+=6){
  await Promise.all(files.slice(offset,offset+6).map(async file=>{

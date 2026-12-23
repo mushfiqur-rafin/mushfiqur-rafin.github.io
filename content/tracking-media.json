@@ -1,0 +1,35 @@
+{
+  "cover": {
+    "src": "assets/projects/object-tracking/mot16-tracking-cover.webp",
+    "cardSrc": "assets/projects/object-tracking/mot16-tracking-cover-card.webp",
+    "width": 1920,
+    "height": 1080,
+    "cardWidth": 960,
+    "cardHeight": 540,
+    "label": "Tracking output frame",
+    "alt": "Pedestrians in a plaza with the original green detection boxes and tracking-ID overlays from the supplied MOT16-labeled video",
+    "caption": "Frame at 00:10 from the supplied MOT16 tracking clip. Detection boxes and tracking IDs are retained from the recorded output.",
+    "sourceFile": "MOT16_updated_tracking_result (1).mp4",
+    "timestampSeconds": 10
+  },
+  "street": {
+    "src": "assets/projects/object-tracking/street-tracking-t10.webp",
+    "width": 960,
+    "height": 540,
+    "label": "Street-scene tracking frame",
+    "alt": "A busy street scene with green detection boxes and tracking IDs from the supplied tracking-output video",
+    "caption": "00:10 from tracked_output (2) (1).mp4. Original detection and ID overlays are preserved.",
+    "sourceFile": "tracked_output (2) (1).mp4",
+    "timestampSeconds": 10
+  },
+  "plaza": {
+    "src": "assets/projects/object-tracking/plaza-tracking-t10.webp",
+    "width": 960,
+    "height": 540,
+    "label": "Plaza tracking frame",
+    "alt": "People crossing a plaza with the original green tracking boxes and recorded active-track overlay",
+    "caption": "00:10 from tracked_output (3).mp4. The on-screen counter and IDs are part of the supplied video.",
+    "sourceFile": "tracked_output (3).mp4",
+    "timestampSeconds": 10
+  }
+}
