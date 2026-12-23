@@ -3,6 +3,7 @@ import {fileURLToPath} from 'node:url';
 import path from 'node:path';
 import {e,icon,ext,tags,social,page,heading,projectCard,workflowSvg,categories} from './templates.mjs';
 import {coverArt} from './cover-art.mjs';
+import {sairCoverSvg,sairArchitectureSvg} from './sair-visuals.mjs';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const profile=JSON.parse(await readFile(path.join(root,'content/profile.json'),'utf8'));
 const projects=JSON.parse(await readFile(path.join(root,'content/projects.json'),'utf8'));
@@ -10,8 +11,13 @@ const ewasteMedia=JSON.parse(await readFile(path.join(root,'content/ewaste-media
 const ewasteProject=projects.find(project=>project.id==='ewaste-classification');
 ewasteProject.coverImage=ewasteMedia.presentation;
 ewasteProject.screenshots=[ewasteMedia.screenshot];
+const sairMedia=JSON.parse(await readFile(path.join(root,'content/sair-media.json'),'utf8'));
+const sairProject=projects.find(project=>project.id==='sair');
+sairProject.coverImage=sairMedia.cover;
+sairProject.architectureImage=sairMedia.architecture;
 const output=(file,text)=>writeFile(path.join(root,file),text);
-await Promise.all(['work','assets/diagrams','assets/covers','docs'].map(dir=>mkdir(path.join(root,dir),{recursive:true})));
+await Promise.all(['work','assets/diagrams','assets/covers','assets/projects/sair','docs'].map(dir=>mkdir(path.join(root,dir),{recursive:true})));
+await Promise.all([output(sairMedia.cover.src,sairCoverSvg()),output(sairMedia.cover.cardSrc,sairCoverSvg(true)),output(sairMedia.architecture.src,sairArchitectureSvg())]);
 const exists=async file=>{try{await access(path.join(root,file));return true}catch{return false}};
 if(!await exists('content/resume-extras.json')){
  const original=await readFile(path.join(root,'resume.html'),'utf8');
@@ -80,12 +86,13 @@ for(const project of projects){
  const showcase=project.coverImage?`<figure class="project-showcase"><img src="../${e(project.coverImage.src)}" srcset="../${e(project.coverImage.cardSrc)} ${project.coverImage.cardWidth}w, ../${e(project.coverImage.src)} ${project.coverImage.width}w" sizes="(max-width:680px) calc(100vw - 40px), (max-width:1200px) 90vw, 1120px" alt="${e(project.coverImage.alt)}" width="${project.coverImage.width}" height="${project.coverImage.height}" decoding="async"><figcaption><span>${e(project.coverImage.label)}</span>${e(project.coverImage.caption)}</figcaption></figure>`:'';
  const screenshots=(project.screenshots||[]).map(image=>`<figure class="application-screenshot"><a href="../${e(image.src)}" aria-label="Open original E-waste Explorer screenshot"><img src="../${e(image.src)}" alt="${e(image.alt)}" width="${image.width}" height="${image.height}" loading="lazy" decoding="async"></a><figcaption><span>${e(image.label)}</span>${e(image.caption)} <a href="../${e(image.src)}">View full-size screenshot</a></figcaption></figure>`).join('');
  const resultVisual=project.resultImage?`<figure class="evaluation-figure"><img src="../${e(project.resultImage.src)}" alt="${e(project.resultImage.alt)}" width="${project.resultImage.width}" height="${project.resultImage.height}" loading="lazy" decoding="async"><figcaption>${e(project.resultImage.caption)}</figcaption></figure>`:'';
+ const architecture=project.architectureImage;
  const links=`${project.repository?ext(project.repository,e(project.repositoryLabel||'View repository'),'button button-primary'):''}${project.demo?ext(project.demo,'Live demo','button button-secondary'):''}`;
  const detail=`<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span aria-hidden="true">/</span><a href="../projects.html">Projects</a><span aria-hidden="true">/</span><span aria-current="page">${e(project.shortTitle)}</span></nav><header class="project-heading"><div class="project-heading-meta"><span class="status">${e(project.status)}</span><span>${project.categories.map(c=>e(categories[c])).join(' · ')}</span></div><h1>${e(project.title)}</h1><p>${e(project.summary)}</p>${tags(project.stack)}<div class="project-heading-actions">${links}<a class="text-link" href="mailto:${profile.email}?subject=${encodeURIComponent('Research inquiry: '+project.title)}">Discuss this project${icon('mail')}</a></div></header>${showcase}<div class="project-detail-layout"><aside class="project-toc"><h2>On this page</h2><nav aria-label="Project sections">${sections.map(([id,label])=>`<a href="#${id}">${label}</a>`).join('')}</nav></aside><div class="project-detail-content">
  <section id="overview"><h2>Overview</h2><p>${e(project.summary)}</p>${screenshots}</section>
  <section id="problem"><h2>Problem Statement</h2><p>${e(project.problem)}</p></section>
  <section id="approach"><h2>Technical Approach</h2><ul>${project.approach.map(item=>`<li>${e(item)}</li>`).join('')}</ul></section>
- <section id="architecture"><h2>System Architecture</h2><figure class="architecture-figure"><img src="../assets/diagrams/${project.id}.svg" alt="Conceptual workflow: ${e(project.flow.join(' → '))}" width="920" height="300" loading="lazy" decoding="async"><figcaption>Conceptual workflow based on the public project description. This is not a screenshot or measured system output.</figcaption></figure><ol class="architecture-steps">${project.flow.map(step=>`<li>${e(step)}</li>`).join('')}</ol></section>
+ <section id="architecture"><h2>System Architecture</h2><figure class="architecture-figure${architecture?' architecture-figure-detailed':''}"${architecture?' tabindex="0" role="region" aria-label="Scrollable SAIR system architecture"':''}><img src="../${architecture?e(architecture.src):'assets/diagrams/'+project.id+'.svg'}" alt="${architecture?e(architecture.alt):'Conceptual workflow: '+e(project.flow.join(' → '))}" width="${architecture?.width||920}" height="${architecture?.height||300}" loading="lazy" decoding="async"><figcaption>${architecture?e(architecture.caption):'Conceptual workflow based on the public project description. This is not a screenshot or measured system output.'}${architecture?` <a href="../${e(architecture.src)}">View full-size architecture</a>`:''}</figcaption></figure><ol class="architecture-steps">${project.flow.map(step=>`<li>${e(step)}</li>`).join('')}</ol></section>
  <section id="tools"><h2>Tools & Technologies</h2>${tags(project.stack)}</section>
  <section id="dataset"><h2>Dataset or Experimental Setup</h2><p>${e(project.dataset)}</p></section>
  <section id="results"><h2>Results & Evaluation</h2><p>${e(project.evaluation)}</p>${metrics}${resultVisual}</section>

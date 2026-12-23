@@ -1,0 +1,21 @@
+{
+  "cover": {
+    "src": "assets/projects/sair/sair-cover.svg",
+    "cardSrc": "assets/projects/sair/sair-cover-card.svg",
+    "width": 1200,
+    "height": 760,
+    "cardWidth": 600,
+    "cardHeight": 380,
+    "label": "Architecture visualization",
+    "alt": "SAIR architecture: image features enter an adaptive router that selects a lightweight, balanced, or high-accuracy model worker",
+    "caption": "SAIR routes requests using image complexity, client preferences, and worker state. This visualization is based on the supplied project source."
+  },
+  "architecture": {
+    "src": "assets/projects/sair/sair-architecture.svg",
+    "width": 1280,
+    "height": 890,
+    "label": "Implementation architecture",
+    "alt": "SAIR system: NGINX gateway, FastAPI coordinator with features, cache lookup, complexity estimation and worker scoring; MobileNetV2, ResNet50 and EfficientNet-B4 workers; Redis cache, MongoDB logs and health monitoring",
+    "caption": "Implementation architecture from the supplied SAIR source. Cache hits can reuse predictions without worker inference. The diagram describes components and routing inputs; it does not depict measured performance."
+  }
+}

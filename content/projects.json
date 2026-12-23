@@ -7,37 +7,45 @@
       "distributed",
       "cloud"
     ],
-    "status": "Research framework",
+    "status": "Implemented prototype",
     "featured": true,
-    "summary": "A distributed AI framework that routes inference workloads across heterogeneous servers using load and latency information.",
+    "summary": "A distributed image-inference prototype that estimates request complexity and selects among three model-worker tiers using capability, CPU load, latency, queue state, and client preference.",
     "problem": "Inference requests must be assigned to computing resources with different capabilities and changing workloads. Routing decisions need to account for resource utilization and response latency.",
     "approach": [
-      "Consider server load and latency when assigning inference requests.",
-      "Route workloads across heterogeneous computing environments.",
-      "Explore adaptive orchestration for efficient and scalable inference."
+      "Extract lightweight image features such as resolution, brightness, edge density, contrast, and texture.",
+      "Check Redis for an existing prediction before performing new model inference.",
+      "Estimate low, medium, or high request complexity with a StandardScaler and logistic-regression pipeline.",
+      "Score healthy workers using model capability, CPU load, latency, queue state, and the client's speed, balanced, or accuracy preference.",
+      "Dispatch to MobileNetV2, ResNet50, or EfficientNet-B4 workers, then cache results and record request telemetry."
     ],
     "flow": [
-      "Inference request",
-      "Load + latency context",
-      "Adaptive routing",
-      "Compute resource"
+      "Image features",
+      "Complexity estimate",
+      "Adaptive worker scoring",
+      "Selected model inference"
     ],
     "stack": [
-      "Distributed inference",
-      "Adaptive routing",
-      "Workload orchestration"
+      "Python",
+      "FastAPI",
+      "PyTorch",
+      "scikit-learn",
+      "Redis",
+      "MongoDB",
+      "Docker Compose",
+      "NGINX"
     ],
-    "dataset": "The supplied materials describe the framework and routing criteria. A public workload trace, benchmark configuration, and experimental protocol have not been provided.",
-    "evaluation": "No quantitative latency, throughput, or accuracy measurements have been supplied for this portfolio.",
+    "dataset": "The eight-feature complexity estimator uses a StandardScaler and LogisticRegression pipeline. Its loader prefers a saved real-data classifier and can fall back to synthetic feature training. Model workers use ImageNet-pretrained torchvision classifiers.",
+    "evaluation": "The archive includes benchmark tooling to compare adaptive routing with round-robin and fixed-worker strategies. This overview presents the implementation and architecture; experimental timing or accuracy results are not reproduced here.",
     "considerations": [
-      "Balancing latency and resource utilization across different servers.",
-      "Keeping routing decisions useful as workloads change."
+      "Worker health and resource state change between polling intervals, so routing uses the most recently observed state.",
+      "Cache hits need to be distinguished from new inference when interpreting latency and throughput.",
+      "Complexity-estimation quality depends on its training features and the images seen at deployment."
     ],
-    "lessons": "Documented project-specific lessons learned have not been supplied.",
+    "lessons": "The implementation separates lightweight request analysis, worker selection, inference, caching, and telemetry so these parts can be evaluated independently.",
     "repository": null,
     "demo": null,
     "sources": [],
-    "evidence": "Owner-provided résumé and extended research biography."
+    "evidence": "Supplied SAIR project archive: README, FastAPI coordinator, complexity classifier, routing engine, worker monitor, and model-worker source."
   },
   {
     "id": "ewaste-classification",

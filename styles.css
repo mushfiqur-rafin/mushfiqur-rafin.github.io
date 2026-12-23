@@ -146,3 +146,5 @@ body{background:radial-gradient(ellipse at 95% 1%,#4b9aa00a,transparent 35%),var
 .connect-trigger:hover{background:var(--brand);color:var(--button-ink);box-shadow:0 8px 20px #1c5d6318}
 .main-nav a[aria-current]:after{background:var(--text)}
 .portrait-frame{box-shadow:0 18px 45px #1c5d6315}
+
+.architecture-figure-detailed{overflow-x:auto;overscroll-behavior-x:contain;padding-bottom:8px}.architecture-figure-detailed img{min-width:760px}.architecture-figure-detailed figcaption{max-width:100%;line-height:1.85}.architecture-figure-detailed figcaption a{display:inline-block;margin-top:8px}
