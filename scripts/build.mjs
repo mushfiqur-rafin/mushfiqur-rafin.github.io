@@ -4,6 +4,7 @@ import path from 'node:path';
 import {e,icon,ext,tags,social,page,heading,projectCard,workflowSvg,categories} from './templates.mjs';
 import {coverArt} from './cover-art.mjs';
 import {sairCoverSvg,sairArchitectureSvg} from './sair-visuals.mjs';
+import {ewasteCoverSvg} from './ewaste-visuals.mjs';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const profile=JSON.parse(await readFile(path.join(root,'content/profile.json'),'utf8'));
 const projects=JSON.parse(await readFile(path.join(root,'content/projects.json'),'utf8'));
@@ -16,7 +17,8 @@ const sairProject=projects.find(project=>project.id==='sair');
 sairProject.coverImage=sairMedia.cover;
 sairProject.architectureImage=sairMedia.architecture;
 const output=(file,text)=>writeFile(path.join(root,file),text);
-await Promise.all(['work','assets/diagrams','assets/covers','assets/projects/sair','docs'].map(dir=>mkdir(path.join(root,dir),{recursive:true})));
+await Promise.all(['work','assets/diagrams','assets/covers','assets/projects/sair','assets/projects/ewaste','docs'].map(dir=>mkdir(path.join(root,dir),{recursive:true})));
+await Promise.all([output(ewasteMedia.presentation.src,ewasteCoverSvg()),output(ewasteMedia.presentation.cardSrc,ewasteCoverSvg(true)),output(ewasteMedia.concept.src,ewasteCoverSvg(false,true)),output(ewasteMedia.concept.cardSrc,ewasteCoverSvg(true,true))]);
 await Promise.all([output(sairMedia.cover.src,sairCoverSvg()),output(sairMedia.cover.cardSrc,sairCoverSvg(true)),output(sairMedia.architecture.src,sairArchitectureSvg()),output(sairMedia.researchCover.src,sairCoverSvg(false,true)),output(sairMedia.researchCover.cardSrc,sairCoverSvg(true,true))]);
 const exists=async file=>{try{await access(path.join(root,file));return true}catch{return false}};
 if(!await exists('content/resume-extras.json')){

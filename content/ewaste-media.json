@@ -1,25 +1,25 @@
 {
   "presentation": {
-    "src": "assets/projects/ewaste/app-presentation.webp",
-    "cardSrc": "assets/projects/ewaste/app-presentation-card.webp",
-    "width": 1440,
-    "height": 901,
-    "cardWidth": 800,
-    "cardHeight": 500,
-    "label": "App presentation",
-    "alt": "Presentation of E-waste Explorer's component library and valuation record inspector",
-    "caption": "Presentation mockup based on the supplied E-waste Explorer screenshot. The original application capture is shown below."
+    "src": "assets/projects/ewaste/ewaste-classification-valuation-cover.svg",
+    "cardSrc": "assets/projects/ewaste/ewaste-classification-valuation-card.svg",
+    "width": 1200,
+    "height": 760,
+    "cardWidth": 600,
+    "cardHeight": 380,
+    "label": "Project workflow visualization",
+    "alt": "E-waste AI workflow showing a device image, AI recognition, and reference-based component valuation",
+    "caption": "Conceptual overview of e-waste recognition and reference-based component valuation. The supplied E-waste Explorer application capture is shown below."
   },
   "concept": {
-    "src": "assets/projects/ewaste/critical-materials-concept.webp",
-    "cardSrc": "assets/projects/ewaste/critical-materials-concept-card.webp",
-    "width": 1440,
-    "height": 901,
-    "cardWidth": 800,
-    "cardHeight": 500,
-    "label": "Conceptual research visual",
-    "alt": "Conceptual research visual of smartphone internals, circuit boards, capacitors and connectors on a dark work surface",
-    "caption": "Conceptual visual for electronic component identification and critical materials research."
+    "src": "assets/projects/ewaste/sustainable-ai-critical-materials-cover.svg",
+    "cardSrc": "assets/projects/ewaste/sustainable-ai-critical-materials-card.svg",
+    "width": 1200,
+    "height": 760,
+    "cardWidth": 600,
+    "cardHeight": 380,
+    "label": "Research workflow visualization",
+    "alt": "Sustainable AI and Critical Materials: device recognition connects to component-library, material-content, and price-reference information",
+    "caption": "Conceptual research visualization of AI-assisted device recognition and component reference information for sustainable e-waste management."
   },
   "screenshot": {
     "src": "assets/projects/ewaste/app-screenshot.png",
